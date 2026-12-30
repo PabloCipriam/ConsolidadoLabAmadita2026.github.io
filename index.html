@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrandAds · Lab Amadita — Consolidado Anual 2026 (República Dominicana)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#0D1117',
+              darker: '#090C10',
+              card: '#161B22',
+              cyan: '#00E5FF',
+              cyanMid: '#00B8D4',
+              cyanDark: '#0097A7',
+              bg: '#F4F6F9',
+              slate: '#64748B',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(13, 17, 23, 0.06)',
+            'card-hover': '0 10px 28px -4px rgba(13, 17, 23, 0.10)',
+            'cyan-glow': '0 0 18px rgba(0, 229, 255, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F4F6F9;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    /* Marco cian característico del logo BrandAds */
+    .brandads-frame {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      padding: 6px 14px 6px 10px;
+    }
+    .brandads-frame::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 2px;
+      bottom: 2px;
+      width: 58%;
+      border: 3px solid #00E5FF;
+      border-radius: 3px;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+    .nav-item {
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-item.active {
+      background: rgba(0, 229, 255, 0.13);
+      color: #00E5FF;
+      border-left: 3px solid #00E5FF;
+    }
+    .nav-item:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .lightbox-zoomed {
+      transform: scale(1.55);
+      cursor: zoom-out;
+    }
+    .lightbox-normal {
+      transform: scale(1);
+      cursor: zoom-in;
+    }
+    @media print {
+      aside, header button, #mobileOverlay, #evidenceLightbox { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Overlay móvil -->
+  <div id="mobileOverlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex min-h-screen">
+
+    <!-- ==================== BARRA LATERAL IZQUIERDA (BRANDADS) ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-brand-dark text-slate-300 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl shrink-0">
+      <div>
+        <!-- Logo BrandAds -->
+        <div class="px-6 pt-5 pb-6 border-b border-white/10 flex items-center justify-between">
+          <div class="bg-white rounded-2xl p-4 shadow-lg hover:shadow-card-hover transition border border-slate-100 w-96 justify-items-center">
+            <img class="h-12 w-auto drop-shadow" src="https://brandadsdigital.com/wp-content/uploads/2024/04/Black_Elegant_Modern_Name_Initials_Monogram_Logo__7_-removebg-preview-e1713291296160.png" alt="BrandAds">
+          </div>
+          <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 hover:text-white p-2 rounded-lg" aria-label="Cerrar menú">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Perfil del Cliente -->
+        <div class="px-6 py-5 border-b border-white/10">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-brand-cyan to-cyan-600 flex items-center justify-center text-brand-dark font-extrabold text-base shadow-cyan-glow shrink-0">
+              LA
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-white font-bold text-sm truncate">Lab Amadita</h2>
+              <p class="text-xs text-brand-cyan font-semibold truncate">Consolidado Anual 2026 · RD</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">23 Campañas · 31 Evidencias</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navegación 6 Pestañas -->
+        <nav class="mt-4 px-3 space-y-1" aria-label="Navegación principal">
+          <button onclick="switchView('overview')" data-view="overview" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left">
+            <i class="fa-solid fa-house w-5 text-center"></i>
+            <span>Resumen Ejecutivo</span>
+          </button>
+          <button onclick="switchView('monthly')" data-view="monthly" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left">
+            <i class="fa-solid fa-chart-line w-5 text-center"></i>
+            <span>Evolución Mensual</span>
+          </button>
+          <button onclick="switchView('footfall')" data-view="footfall" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left">
+            <i class="fa-solid fa-location-dot w-5 text-center"></i>
+            <span>Atribución Física</span>
+          </button>
+          <button onclick="switchView('formats')" data-view="formats" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left">
+            <i class="fa-solid fa-layer-group w-5 text-center"></i>
+            <span>Formatos & Audiencias</span>
+          </button>
+          <button onclick="switchView('explorer')" data-view="explorer" class="nav-item w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+            <span class="flex items-center gap-3 min-w-0">
+              <i class="fa-solid fa-magnifying-glass-chart w-5 text-center"></i>
+              <span class="truncate">Explorador por Campaña</span>
+            </span>
+            <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider rounded bg-brand-cyan text-brand-dark shrink-0">DETALLE</span>
+          </button>
+          <button onclick="switchView('campaigns')" data-view="campaigns" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-left">
+            <i class="fa-solid fa-table-list w-5 text-center"></i>
+            <span>Tabla 23 Campañas</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar -->
+      <div class="p-4 m-4 rounded-xl bg-white/5 border border-white/10">
+        <div class="flex items-center gap-2 text-brand-cyan text-xs font-semibold mb-1">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Detalle Por Campaña</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Entra al <strong class="text-white">Explorador por Campaña</strong> para ver métricas detalladas y la galería de prints de cada pauta.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================== ÁREA PRINCIPAL ==================== -->
+    <main class="flex-1 min-w-0 flex flex-col">
+
+      <!-- HEADER SUPERIOR -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">Resumen Ejecutivo · Lab Amadita 2026</h1>
+            <p class="text-[11px] text-slate-500 hidden sm:block">BrandAds · Consolidado Anual 2026 (República Dominicana) · Dic 2025 – Nov 2026</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="switchView('explorer')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-dark text-brand-cyan hover:bg-slate-800 transition shadow-xs">
+            <i class="fa-solid fa-images"></i>
+            <span class="hidden sm:inline">Explorador & Prints</span>
+          </button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i class="fa-solid fa-print text-brand-cyanDark"></i>
+            <span class="hidden sm:inline">PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENIDO -->
+      <div class="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- ==================== PESTAÑA 1: RESUMEN EJECUTIVO ==================== -->
+        <section id="view-overview" class="view-section active space-y-6">
+          <!-- Filtro Global Rápido en Resumen -->
+          <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-brand-dark text-brand-cyan flex items-center justify-center text-xs">
+                <i class="fa-solid fa-filter"></i>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Filtro Global de Resumen</div>
+                <div class="text-[11px] text-slate-500">Filtra las tarjetas KPI y gráficos del resumen por campaña o categoría</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="globalOverviewFilter" onchange="updateOverviewFilter(this.value)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:border-brand-cyanDark max-w-xs sm:max-w-md">
+                <option value="all">Consolidado Completo (23 Campañas · 2026)</option>
+                <optgroup label="Agrupaciones por Sucursal / Línea">
+                  <option value="cat:Sucursal Haina">Sucursal Haina (3 Campañas)</option>
+                  <option value="cat:Sucursal Santiago">Sucursal Santiago (2 Campañas)</option>
+                  <option value="cat:Sucursal Puerto Plata">Sucursal Puerto Plata (3 Campañas)</option>
+                  <option value="cat:Sucursal Friusa">Sucursal Friusa (3 Campañas)</option>
+                  <option value="cat:Sucursal Nagua">Sucursal Nagua (3 Campañas)</option>
+                  <option value="cat:Sabana Perdida">Sucursal Sabana Perdida (2 Campañas)</option>
+                  <option value="cat:Amadita Mujer">Amadita Mujer (4 Campañas)</option>
+                  <option value="cat:Vacunación">Vacunación Nacional (1 Campaña · 6 GEOs)</option>
+                  <option value="cat:Promocional">Campañas Promocionales (2 Campañas)</option>
+                </optgroup>
+                <optgroup label="Campañas Individuales (1 a 23)" id="globalCampOptgroup"></optgroup>
+              </select>
+              <button id="resetOverviewBtn" onclick="updateOverviewFilter('all')" class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition">
+                Limpiar
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Tarjetas KPI -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+            <!-- KPI 1 -->
+            <div class="bg-brand-dark text-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition relative overflow-hidden border border-brand-cyan/30">
+              <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-brand-cyan/15 blur-xl pointer-events-none"></div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Impresiones Totales</span>
+                <span class="w-9 h-9 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center">
+                  <i class="fa-solid fa-eye"></i>
+                </span>
+              </div>
+              <div id="ovImp" class="text-3xl font-extrabold font-mono tracking-tight text-white">2,265,677</div>
+              <div class="mt-2.5 flex items-center gap-2 text-xs text-brand-cyan font-medium">
+                <i class="fa-solid fa-check-double"></i>
+                <span id="ovImpSub">23 campañas · 100% cumplimiento</span>
+              </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition border border-slate-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Clics & CTR Promedio</span>
+                <span class="w-9 h-9 rounded-xl bg-cyan-50 text-brand-cyanDark flex items-center justify-center">
+                  <i class="fa-solid fa-arrow-pointer"></i>
+                </span>
+              </div>
+              <div id="ovClicks" class="text-3xl font-extrabold font-mono tracking-tight text-slate-900">21,150</div>
+              <div class="mt-2.5 flex items-center gap-2 text-xs text-slate-600 font-medium">
+                <span id="ovCtrBadge" class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 font-bold">CTR 0.93%</span>
+                <span>Interacción verificada</span>
+              </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition border border-slate-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Visitas Físicas (30m)</span>
+                <span class="w-9 h-9 rounded-xl bg-cyan-50 text-brand-cyanDark flex items-center justify-center">
+                  <i class="fa-solid fa-person-walking-arrow-right"></i>
+                </span>
+              </div>
+              <div id="ovVis30" class="text-3xl font-extrabold font-mono tracking-tight text-slate-900">51,383</div>
+              <div class="mt-2.5 flex items-center gap-2 text-xs text-slate-600 font-medium">
+                <span id="ovVisSub" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-bold">19 campañas con AF</span>
+                <span>Tráfico a sucursal</span>
+              </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white rounded-2xl p-5 shadow-card hover:shadow-card-hover transition border border-slate-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Usuarios Únicos</span>
+                <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-900 flex items-center justify-center">
+                  <i class="fa-solid fa-users"></i>
+                </span>
+              </div>
+              <div id="ovUU" class="text-3xl font-extrabold font-mono tracking-tight text-slate-900">1,028,741</div>
+              <div class="mt-2.5 flex items-center gap-2 text-xs text-slate-600 font-medium">
+                <span id="ovFreqBadge" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold">Frec. 2.20</span>
+                <span>Alcance único acumulado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Campañas Bar Chart + Mix de Categorías -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Top Campañas por Volumen de Impresiones y Visitas Físicas</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Comparativa de alcance digital y visitas presenciales (30m) en las campañas principales</p>
+              </div>
+              <div class="relative h-80 w-full">
+                <canvas id="topCampaignsChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Participación por Línea de Campaña</h3>
+                <p class="text-xs text-slate-500 mb-4">Distribución porcentual de impresiones 2026</p>
+              </div>
+              <div class="relative h-52 w-full flex items-center justify-center">
+                <canvas id="categoryMixChart"></canvas>
+              </div>
+              <div id="categoryMixLegend" class="mt-4 grid grid-cols-1 gap-2 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Tarjetas de Insights Ejecutivos -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-9 h-9 rounded-xl bg-brand-dark text-brand-cyan flex items-center justify-center text-sm">
+                <i class="fa-solid fa-lightbulb"></i>
+              </span>
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Insights Ejecutivos Estratégicos · 2026</h3>
+                <p class="text-xs text-slate-500">Conclusiones clave de rendimiento digital, formatos y atribución presencial</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+              <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-brand-cyan">
+                <div class="text-[11px] font-bold uppercase text-cyan-700 mb-1">Tráfico Presencial Verificado</div>
+                <p class="text-xs text-slate-700 leading-relaxed">19 campañas con medición Footfall generaron <strong>51,383 visitas físicas</strong> a 30m. <strong>Haina (8,295)</strong> y <strong>Santiago (7,138)</strong> encabezaron las plazas individuales.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-brand-dark">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Hito de Escala en Noviembre</div>
+                <p class="text-xs text-slate-700 leading-relaxed">La campaña nacional de <strong>Vacunación (6 GEOs)</strong> registró <strong>459,097 impresiones</strong> y <strong>157,021 usuarias únicas</strong>, impulsando 3,076 visitas presenciales en un mes.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-cyan-600">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Formatos de Mayor Rendimiento</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Push Ads lideró con <strong>2.00% CTR</strong>. En Display, <strong>300x600</strong> (hasta 3.59%), <strong>728x90</strong> (hasta 3.11%) y <strong>320x100</strong> (hasta 2.98%) multiplicaron la interacción.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-emerald-500">
+                <div class="text-[11px] font-bold uppercase text-slate-500 mb-1">Efectividad en Amadita Mujer</div>
+                <p class="text-xs text-slate-700 leading-relaxed">Las 4 campañas dirigidas al segmento femenino lograron <strong>100% afinidad</strong> en sus olas de salud y <strong>7,763 visitas</strong> en 82 sedes, destacando Cáncer y Menopausia.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 2: EVOLUCIÓN MENSUAL ==================== -->
+        <section id="view-monthly" class="view-section space-y-6">
+          <!-- Gráfico Principal Dual-Axis -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Desempeño Mensual: Impresiones vs. Visitas Físicas</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Comparativa mensual de entrega digital y tráfico presencial verificado (Dic 2025 – Nov 2026)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-brand-dark text-white text-[11px] font-semibold">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-white/30 border border-white inline-block"></span>
+                  Barra Negra = Impresiones · Eje Izq.
+                </span>
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200 text-[11px] font-semibold">
+                  <span class="w-2.5 h-2.5 rounded-xs bg-[#00B8D4] inline-block"></span>
+                  Barra Cian = Visitas Físicas 30m · Eje Der.
+                </span>
+              </div>
+            </div>
+            <div class="relative h-80 w-full">
+              <canvas id="monthlyDualChart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Curva Mensual de CTR (%)</h3>
+                <p class="text-xs text-slate-500">Evolución de la tasa de clic consolidada por mes</p>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="monthlyCtrChart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="mb-3">
+                <h3 class="text-base font-bold text-slate-900">Detalle Tabular Mensual (Dic 2025 – Nov 2026)</h3>
+                <p class="text-xs text-slate-500">Consolidado de métricas sin valores monetarios</p>
+              </div>
+              <div class="overflow-x-auto custom-scroll border border-slate-100 rounded-xl">
+                <table class="w-full text-left border-collapse min-w-[540px]">
+                  <thead>
+                    <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Mes</th>
+                      <th class="py-3 px-4 font-bold text-right">Impresiones</th>
+                      <th class="py-3 px-4 font-bold text-right">Clics</th>
+                      <th class="py-3 px-4 font-bold text-right">CTR (%)</th>
+                      <th class="py-3 px-4 font-bold text-right">Visitas Físicas (30m)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthlyTableBody" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 3: ATRIBUCIÓN FÍSICA ==================== -->
+        <section id="view-footfall" class="view-section space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Embudo de Proximidad -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Embudo de Proximidad (30m · 50m · 100m)</h3>
+                <p class="text-xs text-slate-500 mb-4">Usuarios impactados detectados en radios alrededor de las sedes</p>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="footfallRadiiChart"></canvas>
+              </div>
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-cyan-50 border border-cyan-100">
+                  <div class="text-[10px] font-bold text-cyan-700 uppercase">30 mts</div>
+                  <div id="globalVis30" class="text-sm font-extrabold font-mono text-slate-900">51,383</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-[10px] font-bold text-slate-500 uppercase">50 mts</div>
+                  <div id="globalVis50" class="text-sm font-extrabold font-mono text-slate-900">90,693</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-brand-dark text-white">
+                  <div class="text-[10px] font-bold text-brand-cyan uppercase">100 mts</div>
+                  <div id="globalVis100" class="text-sm font-extrabold font-mono">406,626</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ranking Sucursales Acumuladas -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Ranking de Visitas Presenciales Acumuladas (30m)</h3>
+                <p class="text-xs text-slate-500">Total de visitas físicas verificadas por sucursal y bloque nacional</p>
+              </div>
+              <div class="relative h-80 w-full">
+                <canvas id="footfallRankingChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insights de Atribución Física -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Plaza Individual Líder</div>
+              <div class="text-lg font-extrabold text-slate-900">Sucursal Haina · 8,295 visitas</div>
+              <p class="text-xs text-slate-600 mt-1">Con 3 olas continuas en Plaza JYA, consolidó el mayor volumen presencial individual del año.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Mayor Conversión Presencial</div>
+              <div class="text-lg font-extrabold text-slate-900">Nagua (Jun–Jul) · 12.1% sobre UU</div>
+              <p class="text-xs text-slate-600 mt-1">2,754 visitas a 30m de 22,823 usuarios únicos impactados, demostrando alta relevancia geográfica.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Capilaridad Nacional</div>
+              <div class="text-lg font-extrabold text-slate-900">82 Sedes · 10,839 visitas</div>
+              <p class="text-xs text-slate-600 mt-1">Las campañas de Amadita Mujer y Vacunación distribuyeron tráfico efectivo en todo el territorio nacional.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 4: FORMATOS & AUDIENCIAS ==================== -->
+        <section id="view-formats" class="view-section space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Comparativa Creatividades -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Eficiencia Promedio por Tamaño Creativo (CTR %)</h3>
+                <p class="text-xs text-slate-500">Comparativa entre los formatos Display y Push más efectivos del año</p>
+              </div>
+              <div class="relative h-72 w-full">
+                <canvas id="globalFormatsChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Ecosistema OS -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Ecosistema Móvil (Android vs. iOS)</h3>
+                <p class="text-xs text-slate-500 mb-4">Participación ponderada en las campañas Display 2026</p>
+              </div>
+              <div class="relative h-52 w-full flex items-center justify-center">
+                <canvas id="globalOsChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-2xl font-extrabold font-mono text-slate-900">79.4%</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Android</span>
+                </div>
+              </div>
+              <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 text-center">
+                  <div class="text-slate-500 font-medium">Android</div>
+                  <div class="text-base font-extrabold font-mono text-slate-900">79.4%</div>
+                </div>
+                <div class="p-3 rounded-xl bg-cyan-50 text-center">
+                  <div class="text-cyan-700 font-medium">iOS</div>
+                  <div class="text-base font-extrabold font-mono text-cyan-900">20.6%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Demografía Consolidada</div>
+              <div class="text-base font-extrabold text-slate-900">71.5% Femenino · 28.5% Masculino</div>
+              <p class="text-xs text-slate-600 mt-1">El bloque de 35–54 años concentra más del 50% de impresiones, con picos de CTR en 45–64 años.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Intereses de Mayor Afinidad</div>
+              <div class="text-base font-extrabold text-slate-900">Health, Arts & Family</div>
+              <p class="text-xs text-slate-600 mt-1"><strong>Health & Fitness</strong>, <strong>Arts & Entertainment</strong> y <strong>Family & Parenting</strong> lideraron la interacción.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-bold text-brand-cyanDark uppercase mb-1">Ventanas Horarias Óptimas</div>
+              <div class="text-base font-extrabold text-slate-900">Mediodía (1–2 PM) y Tarde (4–6 PM)</div>
+              <p class="text-xs text-slate-600 mt-1">Lunes, miércoles y jueves registraron los picos semanales más consistentes de CTR.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 5: EXPLORADOR POR CAMPAÑA (DETALLE + PRINTS) ==================== -->
+        <section id="view-explorer" class="view-section space-y-6">
+          <!-- Selector Prominente de Campaña -->
+          <div class="bg-brand-dark text-white rounded-2xl p-5 sm:p-6 shadow-card border border-brand-cyan/30">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </span>
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-cyan">Auditoría Granular & Evidencias</span>
+                  <h2 class="text-base sm:text-lg font-bold text-white">Explorador Detallado por Campaña</h2>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 lg:max-w-2xl" style="display:flex; flex-direction:row !important; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; max-width:100%; box-sizing:border-box;">
+                <select id="explorerCampaignSelect" onchange="renderExplorer(this.value)" class="flex-1 px-4 py-2.5 rounded-xl bg-brand-card border border-white/15 text-white text-xs sm:text-sm font-semibold focus:outline-none focus:border-brand-cyan" style="flex:1 1 240px; min-width:0; max-width:100%; text-overflow:ellipsis;">
+                  <!-- Opciones pobladas dinámicamente -->
+                </select>
+                <div class="flex items-center gap-2 shrink-0 w-full justify-center">
+                  <button onclick="stepExplorer(-1)" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-chevron-left text-brand-cyan"></i>
+                    <span>Anterior</span>
+                  </button>
+                  <button onclick="stepExplorer(1)" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-brand-cyan hover:bg-cyan-300 text-brand-dark text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                    <span>Siguiente</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metadatos de la Campaña Seleccionada -->
+            <div id="expHeaderMeta" class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5 text-xs"></div>
+          </div>
+
+          <!-- 4 KPIs de la Campaña Seleccionada -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-brand-dark text-white rounded-2xl p-5 shadow-card border border-brand-cyan/25">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Impresiones</div>
+              <div id="expImp" class="text-2xl sm:text-3xl font-extrabold font-mono text-white mt-1.5">0</div>
+              <div class="text-[11px] text-brand-cyan font-semibold mt-1.5"><i class="fa-solid fa-check-circle mr-1"></i>100% cumplimiento</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Clics & CTR</div>
+              <div id="expClicks" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-1.5">0</div>
+              <div class="mt-1.5"><span id="expCtr" class="px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 text-xs font-bold">CTR 0%</span></div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Usuarios Únicos</div>
+              <div id="expUU" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-1.5">0</div>
+              <div class="mt-1.5"><span id="expFreq" class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">Frec. 0.00</span></div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Visitas Físicas (30m)</div>
+              <div id="expVis30" class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 mt-1.5">0</div>
+              <div class="mt-1.5"><span id="expVisRate" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">0% sobre UU</span></div>
+            </div>
+          </div>
+
+          <!-- Bloque Hallazgo Clave de esta Campaña -->
+          <div class="bg-white rounded-2xl p-5 shadow-card border-l-4 border-brand-cyan flex items-start gap-3.5">
+            <span class="w-9 h-9 rounded-xl bg-cyan-50 text-brand-cyanDark flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-lightbulb"></i>
+            </span>
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-800">Hallazgo Clave de esta Campaña</h3>
+              <p id="expInsightText" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Fila 1 Detalle: Atribución Física Detallada + Locaciones / Zonas -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Atribución Física Detallada</h3>
+                  <p class="text-xs text-slate-500">Radios de proximidad (30m / 50m / 100m) y desglose por sucursal</p>
+                </div>
+                <i class="fa-solid fa-map-location-dot text-brand-cyanDark text-lg"></i>
+              </div>
+              <div id="expFootfallRadii" class="grid grid-cols-3 gap-3 mb-4"></div>
+              <div id="expFootfallTableWrap" class="max-h-64 overflow-y-auto custom-scroll"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Locaciones / Zonas de Entrega</h3>
+                  <p class="text-xs text-slate-500">Distribución de impresiones y CTR por zona geográfica</p>
+                </div>
+                <i class="fa-solid fa-location-crosshairs text-brand-cyanDark text-lg"></i>
+              </div>
+              <div id="expLocationsList" class="space-y-3 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Fila 2 Detalle: Creativos y Formatos + Intereses de Audiencia -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Creativos y Formatos</h3>
+                  <p class="text-xs text-slate-500">Participación de entrega (%) y CTR por pieza/tamaño</p>
+                </div>
+                <i class="fa-solid fa-layer-group text-brand-cyanDark text-lg"></i>
+              </div>
+              <div id="expCreativesList" class="space-y-3 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Intereses de Audiencia</h3>
+                  <p class="text-xs text-slate-500">Categorías de afinidad, volumen (%) y CTR registrado</p>
+                </div>
+                <i class="fa-solid fa-heart-pulse text-brand-cyanDark text-lg"></i>
+              </div>
+              <div id="expInterestsList" class="space-y-3 max-h-72 overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Fila 3 Detalle: Demografía (Género + Edades) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Demografía · Género</h3>
+                <p class="text-xs text-slate-500 mb-4">Participación (%) y CTR por género</p>
+              </div>
+              <div class="relative h-48 w-full flex items-center justify-center">
+                <canvas id="expGenderChart"></canvas>
+              </div>
+              <div id="expGenderStats" class="mt-4 space-y-2 text-xs"></div>
+            </div>
+
+            <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-slate-900">Demografía · Rangos de Edad</h3>
+                <p class="text-xs text-slate-500">Distribución de impresiones (%) y CTR por grupo etario</p>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="expAgeChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fila 4 Detalle: Conectividad, OS y Días/Horarios Pico -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <h3 class="text-base font-bold text-slate-900 mb-1">Tipo de Conexión</h3>
+              <p class="text-xs text-slate-500 mb-4">Wi-Fi y redes móviles (% y CTR)</p>
+              <div id="expConnList" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+              <h3 class="text-base font-bold text-slate-900 mb-1">Sistema Operativo (OS)</h3>
+              <p class="text-xs text-slate-500 mb-4">Rendimiento por ecosistema móvil</p>
+              <div id="expOsList" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 mb-1">Días y Horarios Pico</h3>
+                <p class="text-xs text-slate-500 mb-4">Ventanas de máxima interacción digital</p>
+              </div>
+              <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+                  <div class="flex items-center gap-2 text-[11px] font-bold uppercase text-cyan-700 mb-1">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span>Mejores Días</span>
+                  </div>
+                  <div id="expPeakDays" class="text-xs font-bold text-slate-800"></div>
+                </div>
+                <div class="p-4 rounded-xl bg-brand-dark text-white">
+                  <div class="flex items-center gap-2 text-[11px] font-bold uppercase text-brand-cyan mb-1">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Horarios Pico</span>
+                  </div>
+                  <div id="expPeakHours" class="text-xs font-semibold text-slate-200"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GALERÍA DE EVIDENCIAS (PRINTS DE CAMPAÑA) ==================== -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-brand-dark text-brand-cyan flex items-center justify-center text-base shrink-0">
+                  <i class="fa-solid fa-images"></i>
+                </span>
+                <div>
+                  <div class="flex items-center gap-2.5">
+                    <h3 class="text-base font-bold text-slate-900">Evidencias de Campaña (Prints)</h3>
+                    <span id="expPrintsBadge" class="px-2.5 py-0.5 rounded-full bg-brand-dark text-brand-cyan text-[11px] font-extrabold font-mono">1 Print</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">Capturas verificadas en medios y dispositivos. Haz clic en cualquier print para ampliar con zoom.</p>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
+                <i class="fa-solid fa-folder-open text-brand-cyanDark mr-1"></i>
+                Carpeta vinculada: <code class="font-mono font-bold text-slate-700">evidencias/</code>
+              </div>
+            </div>
+
+            <!-- Contenedor adaptable de prints (1, 2 o 6 columnas) -->
+            <div id="expPrintsGrid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== PESTAÑA 6: TABLA 23 CAMPAÑAS ==================== -->
+        <section id="view-campaigns" class="view-section space-y-5">
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-100">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Consolidado Completo · 23 Campañas Digitales (2026)</h3>
+                <p class="text-xs text-slate-500">Haz clic en cualquier fila o en <strong>"Ver Detalle + Prints"</strong> para abrir su auditoría y evidencias.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="tableCategoryFilter" onchange="renderTable()" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 focus:outline-none focus:border-brand-cyanDark">
+                  <option value="all">Todas las categorías</option>
+                  <option value="Sucursal Haina">Sucursal Haina</option>
+                  <option value="Sucursal Santiago">Sucursal Santiago</option>
+                  <option value="Sucursal Puerto Plata">Sucursal Puerto Plata</option>
+                  <option value="Sucursal Friusa">Sucursal Friusa</option>
+                  <option value="Sucursal Nagua">Sucursal Nagua</option>
+                  <option value="Sabana Perdida">Sabana Perdida</option>
+                  <option value="Amadita Mujer">Amadita Mujer</option>
+                  <option value="Vacunación">Vacunación</option>
+                  <option value="Promocional">Promocional</option>
+                </select>
+                <div class="relative">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input id="tableSearchInput" type="text" placeholder="Buscar código o campaña..." class="pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-cyanDark w-48" oninput="renderTable()" />
+                </div>
+                <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-dark text-brand-cyan text-xs font-semibold hover:bg-slate-800 transition">
+                  <i class="fa-solid fa-download"></i>
+                  <span>CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto custom-scroll border border-slate-100 rounded-xl">
+              <table class="w-full text-left border-collapse min-w-[1020px]">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-3 px-3 font-bold">#</th>
+                    <th class="py-3 px-3 font-bold">Código</th>
+                    <th class="py-3 px-3 font-bold">Campaña</th>
+                    <th class="py-3 px-3 font-bold">Periodo</th>
+                    <th class="py-3 px-3 font-bold">Formato</th>
+                    <th class="py-3 px-3 font-bold text-right">Impresiones</th>
+                    <th class="py-3 px-3 font-bold text-right">Clics</th>
+                    <th class="py-3 px-3 font-bold text-right">CTR</th>
+                    <th class="py-3 px-3 font-bold text-right">UU</th>
+                    <th class="py-3 px-3 font-bold text-right">Visitas 30m</th>
+                    <th class="py-3 px-3 font-bold text-center">Evidencias</th>
+                    <th class="py-3 px-3 font-bold text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignsTableBody" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
+                <tfoot id="campaignsTableFoot" class="bg-brand-dark text-white text-xs font-bold"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer Global -->
+        <footer class="pt-4 pb-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-800">BRAND<span class="text-brand-cyanDark">ADS</span></span>
+            <span>·</span>
+            <span>Consolidado Anual 2026 · Lab Amadita República Dominicana</span>
+          </div>
+          <div>23 Campañas · 31 Prints de Evidencia Integrados</div>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL (VISOR CON ZOOM PARA PRINTS) ==================== -->
+  <div id="evidenceLightbox" class="fixed inset-0 z-50 bg-brand-darker/95 backdrop-blur-md hidden flex-col justify-between p-4 sm:p-6">
+    <!-- Barra Superior Lightbox -->
+    <div class="flex items-center justify-between gap-4 text-white max-w-6xl w-full mx-auto">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="lbCodeBadge" class="px-2.5 py-1 rounded-lg bg-brand-cyan text-brand-dark font-mono text-xs font-extrabold shrink-0">DO2512009</span>
+        <div class="min-w-0">
+          <h4 id="lbTitle" class="text-sm sm:text-base font-bold truncate">Título del Print</h4>
+          <p id="lbSubtitle" class="text-xs text-slate-400 truncate">Medio · Formato</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="lbCounter" class="px-2.5 py-1 rounded-lg bg-white/10 text-brand-cyan font-mono text-xs font-bold">1 / 1</span>
+        <button onclick="toggleLightboxZoom()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1.5" title="Alternar Zoom">
+          <i id="lbZoomIcon" class="fa-solid fa-magnifying-glass-plus text-brand-cyan"></i>
+          <span class="hidden sm:inline" id="lbZoomLabel">Zoom</span>
+        </button>
+        <button onclick="closeLightbox()" class="p-2.5 rounded-xl bg-white/10 hover:bg-rose-500/80 text-white transition" title="Cerrar (Esc)">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Área Central de Imagen -->
+    <div class="relative flex-1 flex items-center justify-center my-4 overflow-auto max-w-6xl w-full mx-auto">
+      <button id="lbPrevBtn" onclick="navigateLightbox(-1)" class="fixed left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-brand-dark/90 border border-brand-cyan/40 text-brand-cyan hover:bg-brand-cyan hover:text-brand-dark transition flex items-center justify-center shadow-xl" aria-label="Anterior print">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div id="lbImageContainer" class="flex items-center justify-center max-h-[75vh] transition-transform duration-200">
+        <img id="lbImage" src="" alt="Evidencia de Campaña" onclick="toggleLightboxZoom()" class="max-h-[74vh] max-w-full rounded-xl shadow-2xl border border-white/15 object-contain lightbox-normal transition-transform duration-200" />
+        <!-- Fallback dentro del Lightbox si la imagen aún no está en evidencias/ -->
+        <div id="lbFallbackBox" class="hidden max-w-md w-full bg-brand-card border border-brand-cyan/40 rounded-2xl p-8 text-center text-white shadow-2xl">
+          <div class="w-16 h-16 rounded-2xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <div id="lbFbFormat" class="text-xs font-extrabold uppercase tracking-wider text-brand-cyan mb-1">Display 300x600</div>
+          <h5 id="lbFbTitle" class="text-lg font-bold mb-2">Creatividad Verificada</h5>
+          <p id="lbFbMedia" class="text-xs text-slate-300 mb-4">Medio</p>
+          <div class="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-[11px] text-slate-400 break-all" id="lbFbFile"></div>
+          <p class="text-[11px] text-slate-400 mt-3">Coloca este archivo en la carpeta <strong class="text-white">evidencias/</strong> o cárgalo directamente desde su tarjeta.</p>
+        </div>
+      </div>
+
+      <button id="lbNextBtn" onclick="navigateLightbox(1)" class="fixed right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-brand-dark/90 border border-brand-cyan/40 text-brand-cyan hover:bg-brand-cyan hover:text-brand-dark transition flex items-center justify-center shadow-xl" aria-label="Siguiente print">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Pie Lightbox -->
+    <div class="text-center text-xs text-slate-400 max-w-4xl w-full mx-auto">
+      <span class="font-mono text-slate-300" id="lbFilenameFooter"></span>
+      <span class="mx-2">·</span>
+      <span>Usa las flechas <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">→</kbd> para navegar y <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-white">Esc</kbd> para cerrar</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: DATASET COMPLETO (23 CAMPAÑAS + 31 PRINTS) ==================== -->
+  <script>
+    const campaignsData = [
+      {
+        id: 1, code: 'DO2512009', name: 'Impulso Oferta (Push)', period: 'Dic 16, 2025 – Ene 15, 2026', format: 'Push', cat: 'Promocional',
+        imp: 79248, clicks: 2636, ctr: 3.33, uu: 38591, v30: 0, v50: 0, v100: 0,
+        meses: [{m:'Dic 25',imp:37402,clicks:1237,vis:0},{m:'Ene',imp:41846,clicks:1399,vis:0}],
+        gender: [{l:'Mujeres',p:66.8,ctr:1.98},{l:'Hombres',p:33.2,ctr:2.04}],
+        age: [{l:'18-27',p:13.5,ctr:1.65},{l:'28-34',p:32.8,ctr:1.20},{l:'35-45',p:38.7,ctr:1.25},{l:'45-65',p:14.9,ctr:6.05}],
+        creatives: [{l:'Push Notification (Dic 2025)',p:46.7,ctr:2.00},{l:'Push Notification (Ene 2026)',p:53.3,ctr:2.00}],
+        interests: [{l:'Audiencia General Push RD',p:100,ctr:2.00}],
+        locations: [{l:'República Dominicana (Nacional)',p:100,ctr:2.00}],
+        visitsGeo: [],
+        conn: [{l:'Wi-Fi',p:92.3,ctr:2.02},{l:'4G',p:5.6,ctr:1.80},{l:'3G',p:1.7,ctr:1.65},{l:'5G',p:0.4,ctr:2.50}],
+        os: [{l:'Push Móvil / Web',p:100,ctr:2.00}],
+        peaks: {days:'Jueves (2.35% CTR) · Martes (mayor volumen)', hours:'Tarde y noche (4:00 PM – 9:00 PM)'},
+        prints: [
+          {
+            file: 'DO2512009_Brand Ads CAM_Amadita_Lab Amadita - Impulso Oferta - Push - DR - Diciembre_16_12_2025_15_01_2026 (1).png',
+            media: 'Push Notification',
+            size: 'Push Rich Media',
+            title: '15% Descuento en pruebas privadas (Domingos y Feriados)'
+          }
+        ],
+        insight: 'Lideró la eficiencia anual con 2.00% CTR y 2,400 clics directos. El segmento adulto (45–65 años) concentró la mayor tasa de respuesta y el 92.3% del tráfico se entregó vía Wi-Fi.'
+      },
+      {
+        id: 2, code: 'DO2602005', name: 'Corazón Contento', period: 'Feb 9 – Feb 28, 2026', format: 'Display', cat: 'Promocional',
+        imp: 123630, clicks: 1009, ctr: 0.82, uu: 48248, v30: 0, v50: 0, v100: 0,
+        meses: [{m:'Feb',imp:123630,clicks:1009,vis:0}],
+        gender: [{l:'Mujeres',p:49.96,ctr:1.22},{l:'Hombres',p:50.04,ctr:1.18}],
+        age: [{l:'18-24',p:13.63,ctr:1.05},{l:'25-34',p:22.57,ctr:1.22},{l:'35-44',p:26.42,ctr:1.18},{l:'45-54',p:23.93,ctr:1.15},{l:'55-64',p:10.57,ctr:1.52},{l:'>65',p:2.88,ctr:1.02}],
+        creatives: [{l:'320x50',p:85.22,ctr:0.85},{l:'300x600',p:10.87,ctr:3.65},{l:'320x100',p:2.67,ctr:0.95},{l:'728x90',p:1.24,ctr:1.60}],
+        interests: [{l:'Family & Parenting',p:69.19,ctr:1.22},{l:'Hobbies & Interests',p:19.58,ctr:1.55},{l:'Health & Fitness',p:19.11,ctr:1.85},{l:'Shopping',p:10.88,ctr:1.40}],
+        locations: [{l:'Sirena Aut. Duarte',p:21.20,ctr:0.95},{l:'Sirena Churchill',p:19.29,ctr:1.15},{l:'Olé 27 de Febrero',p:17.18,ctr:1.12},{l:'Sirena Luperón',p:12.30,ctr:0.98},{l:'Sirena San Isidro',p:11.93,ctr:1.65},{l:'Olé Ovando',p:9.89,ctr:1.42},{l:'Otras ubicaciones',p:8.21,ctr:1.30}],
+        visitsGeo: [],
+        conn: [{l:'Wi-Fi',p:65.50,ctr:1.18},{l:'4G',p:27.04,ctr:1.32},{l:'3G',p:2.35,ctr:0.95},{l:'5G',p:0.30,ctr:1.65}],
+        os: [{l:'Android',p:88.08,ctr:1.24},{l:'iOS',p:11.92,ctr:0.92}],
+        peaks: {days:'Jueves a Sábado (~1.35% CTR)', hours:'9:00 PM – 10:00 PM (>1.6% CTR)'},
+        prints: [
+          {
+            file: 'DO2602005_Brand Ads CAM_Amadita_Lab Amadita - Corazón Contento - Display - DR - Febrero_9_02_2026_28_02_2026 (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Mes de la Salud del Corazón · Corazón Contento'
+          }
+        ],
+        insight: 'Excelente recepción en el Mes de la Salud del Corazón (1.20% CTR). El formato 300x600 lideró con 3.65% CTR y Health & Fitness alcanzó 1.85% CTR.'
+      },
+      {
+        id: 3, code: 'DO2603000', name: 'Sucursal Friusa (Marzo)', period: 'Mar 2 – Mar 31, 2026', format: 'Display', cat: 'Sucursal Friusa',
+        imp: 76035, clicks: 1190, ctr: 1.57, uu: 35398, v30: 1746, v50: null, v100: null,
+        meses: [{m:'Mar',imp:76035,clicks:1190,vis:1746}],
+        gender: [{l:'Hombres',p:50.0,ctr:1.21},{l:'Mujeres',p:50.0,ctr:1.19}],
+        age: [{l:'18-24',p:16.05,ctr:1.18},{l:'25-34',p:20.45,ctr:1.15},{l:'35-44',p:24.21,ctr:1.34},{l:'45-54',p:23.74,ctr:1.22},{l:'55-64',p:11.54,ctr:1.10},{l:'>65',p:4.00,ctr:0.95}],
+        creatives: [{l:'300x600',p:41.43,ctr:2.35},{l:'300x250',p:41.21,ctr:0.35},{l:'728x90',p:11.47,ctr:1.12},{l:'320x100',p:5.89,ctr:0.45}],
+        interests: [{l:'Health & Fitness',p:37.36,ctr:1.95},{l:'Shopping',p:34.94,ctr:1.10},{l:'Hobbies & Interests',p:34.46,ctr:1.68},{l:'Society',p:27.90,ctr:2.40}],
+        locations: [{l:'Zona Friusa / Plaza Doña Francisquita',p:100,ctr:1.20}],
+        visitsGeo: [],
+        conn: [{l:'Wi-Fi',p:75.38,ctr:1.25},{l:'4G',p:13.23,ctr:1.45},{l:'Desconocida',p:7.18,ctr:0.50},{l:'3G',p:2.88,ctr:0.92}],
+        os: [{l:'Android',p:76.82,ctr:1.30},{l:'iOS',p:23.17,ctr:0.88}],
+        peaks: {days:'Lunes (~1.42% CTR) · Viernes (mayor volumen)', hours:'10:00 PM, 5:00 PM y 2:00 PM (>1.6% CTR)'},
+        prints: [
+          {
+            file: 'DO2603000_Brand Ads CAM_Amadita_Lab Amadita - Sucursal Friusa - Display - DR -  Marzo_2_03_2026_31_03_2026 (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Nueva Sucursal Friusa · Plaza Doña Francisquita'
+          }
+        ],
+        insight: 'Campaña de lanzamiento en Punta Cana (Friusa) con 1.20% CTR y 39,800 usuarios únicos. El formato 300x600 concentró la mayor interacción (2.35% CTR).'
+      },
+      {
+        id: 4, code: 'DO2604002', name: 'Sucursal Puerto Plata (Abril)', period: 'Abr 1 – Abr 30, 2026', format: 'Display', cat: 'Sucursal Puerto Plata',
+        imp: 77733, clicks: 466, ctr: 0.60, uu: 28873, v30: 2514, v50: null, v100: null,
+        meses: [{m:'Abr',imp:77733,clicks:466,vis:2514}],
+        gender: [{l:'Hombres',p:50.09,ctr:0.60},{l:'Mujeres',p:49.91,ctr:0.60}],
+        age: [{l:'18-24',p:13.61,ctr:0.63},{l:'25-34',p:22.19,ctr:0.55},{l:'35-44',p:26.23,ctr:0.61},{l:'45-54',p:23.59,ctr:0.56},{l:'55-64',p:11.09,ctr:0.63},{l:'>65',p:3.29,ctr:0.90}],
+        creatives: [{l:'300x600',p:55.73,ctr:0.70},{l:'300x250',p:18.62,ctr:0.44},{l:'336x280',p:18.42,ctr:0.41},{l:'320x100',p:6.04,ctr:0.43},{l:'728x90',p:1.18,ctr:2.28}],
+        interests: [{l:'News',p:39.74,ctr:0.38},{l:'Local News',p:32.98,ctr:0.47},{l:'Health & Fitness',p:12.90,ctr:1.43},{l:'Family & Parenting',p:9.03,ctr:0.31}],
+        locations: [{l:'Lab Amadita Puerto Plata 100',p:74.49,ctr:0.60},{l:'Lab Amadita Puerto Plata zone',p:25.51,ctr:0.60}],
+        visitsGeo: [{geo:'Lab Amadita Puerto Plata',v30:2410,v50:4290,v100:18900}],
+        conn: [{l:'Wi-Fi',p:66.74,ctr:0.65},{l:'4G',p:13.50,ctr:0.54},{l:'2G',p:2.98,ctr:0.52},{l:'3G',p:2.11,ctr:0.67},{l:'5G',p:1.07,ctr:0.85}],
+        os: [{l:'Android',p:70.61,ctr:0.62},{l:'iOS',p:29.39,ctr:0.55}],
+        peaks: {days:'Martes y Viernes (~0.69% CTR)', hours:'9:00 PM (~1.21% CTR)'},
+        prints: [
+          {
+            file: 'DO2604002 Lab Amadita - Sucursal Puerto Plata - Display - DR - Abril (1).png',
+            media: 'La República',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Puerto Plata · Cedäky Mall'
+          }
+        ],
+        insight: 'Fuerte impacto presencial en la costa norte con 2,410 visitas a 30m. El formato 728x90 alcanzó 2.28% CTR y Health & Fitness duplicó el promedio (1.43% CTR).'
+      },
+      {
+        id: 5, code: 'DO2604001', name: 'Sucursal Friusa (Abril)', period: 'Abr 1 – Abr 30, 2026', format: 'Display', cat: 'Sucursal Friusa',
+        imp: 76034, clicks: 1518, ctr: 2.00, uu: 39926, v30: 2096, v50: null, v100: null,
+        meses: [{m:'Abr',imp:76034,clicks:1518,vis:2096}],
+        gender: [{l:'Hombres',p:50.45,ctr:1.08},{l:'Mujeres',p:49.55,ctr:1.12}],
+        age: [{l:'18-24',p:14.35,ctr:1.10},{l:'25-34',p:22.23,ctr:1.14},{l:'35-44',p:25.88,ctr:1.06},{l:'45-54',p:23.27,ctr:1.20},{l:'55-64',p:10.92,ctr:0.98},{l:'>65',p:3.36,ctr:0.75}],
+        creatives: [{l:'300x250',p:50.31,ctr:0.55},{l:'300x600',p:39.29,ctr:2.05},{l:'320x100',p:6.84,ctr:0.35},{l:'728x90',p:3.55,ctr:1.25}],
+        interests: [{l:'Health & Fitness',p:48.67,ctr:0.95},{l:'Society',p:23.72,ctr:1.72},{l:'Hobbies & Interests',p:22.74,ctr:0.51},{l:'Family & Parenting',p:13.05,ctr:3.40}],
+        locations: [{l:'Zona Friusa / Plaza Doña Francisquita',p:100,ctr:1.10}],
+        visitsGeo: [{geo:'Plaza Doña Francisquita',v30:1420,v50:2540,v100:11200}],
+        conn: [{l:'Wi-Fi',p:72.23,ctr:1.15},{l:'4G',p:14.95,ctr:1.06},{l:'5G',p:1.37,ctr:1.22}],
+        os: [{l:'Android',p:72.71,ctr:1.18},{l:'iOS',p:27.29,ctr:0.88}],
+        peaks: {days:'Viernes (~1.30% CTR) y Domingo (~1.22% CTR)', hours:'1:00 PM y 6:00 PM (>1.50% CTR)'},
+        prints: [
+          {
+            file: 'DO2604001 Lab Amadita - Sucursal Friusa - Display - DR - Abril (1).png',
+            media: 'La República',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Friusa · Cruce de Friusa, Punta Cana'
+          }
+        ],
+        insight: 'Consolidó 1,420 visitas presenciales en Plaza Doña Francisquita manteniendo un CTR de 1.10% y fuerte afinidad en Family & Parenting.'
+      },
+      {
+        id: 6, code: 'DO2604005', name: 'Ovarios Poliquísticos', period: 'Abr 5 – Abr 30, 2026', format: 'Display', cat: 'Amadita Mujer',
+        imp: 69699, clicks: 501, ctr: 0.72, uu: 30094, v30: 2440, v50: null, v100: null,
+        meses: [{m:'Abr',imp:69699,clicks:501,vis:2440}],
+        gender: [{l:'Mujeres',p:96.87,ctr:1.10},{l:'Hombres',p:3.13,ctr:1.05}],
+        age: [{l:'18-24',p:14.47,ctr:1.08},{l:'25-34',p:21.84,ctr:1.06},{l:'35-44',p:25.19,ctr:1.22},{l:'45-54',p:23.78,ctr:1.10},{l:'55-64',p:11.49,ctr:0.98},{l:'>65',p:3.24,ctr:0.75}],
+        creatives: [{l:'320x50',p:75.73,ctr:1.15},{l:'300x600',p:21.55,ctr:0.98},{l:'320x100',p:2.72,ctr:0.65}],
+        interests: [{l:'Health & Fitness',p:54.54,ctr:1.32},{l:'News',p:17.54,ctr:0.65},{l:'Local News',p:13.64,ctr:0.95},{l:'Family & Parenting',p:5.30,ctr:1.45}],
+        locations: [{l:'María Auxiliadora',p:7.46,ctr:0.85},{l:'Av. Vicente de Paúl',p:7.39,ctr:1.20},{l:'Centro Médico CLISID',p:7.38,ctr:1.05},{l:'Occidental Mall',p:7.36,ctr:1.10},{l:'Plaza Duarte',p:7.31,ctr:0.90},{l:'Otras 89 zonas',p:63.10,ctr:1.15}],
+        visitsGeo: [],
+        conn: [{l:'Wi-Fi',p:56.03,ctr:1.04},{l:'4G',p:20.84,ctr:1.28},{l:'2G',p:14.61,ctr:1.22}],
+        os: [{l:'Android',p:83.57,ctr:1.21},{l:'iOS',p:16.43,ctr:0.55}],
+        peaks: {days:'Lunes (~1.30% CTR) y Jueves (~1.18% CTR)', hours:'9:00 PM (~1.75%) y 3:00 PM (~1.50% CTR)'},
+        prints: [
+          {
+            file: 'DO2604005 Lab Amadita - Ovarios Poliquisticos - Display - DR - Abril (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Amadita Mujer · Síndrome de Ovario Poliquístico'
+          }
+        ],
+        insight: 'Primer gran impulso educativo de Amadita Mujer con 96.87% audiencia femenina, 46,900 usuarias únicas y 1.10% CTR.'
+      },
+      {
+        id: 7, code: 'DO2605000', name: 'Sabana Perdida (Expectativa)', period: 'May 1 – May 31, 2026', format: 'Display', cat: 'Sabana Perdida',
+        imp: 53029, clicks: 240, ctr: 0.45, uu: 15962, v30: 1649, v50: null, v100: null,
+        meses: [{m:'May',imp:53029,clicks:240,vis:1649}],
+        gender: [{l:'Mujeres',p:50.30,ctr:0.92},{l:'Hombres',p:49.70,ctr:0.88}],
+        age: [{l:'18-24',p:13.50,ctr:0.65},{l:'25-34',p:23.10,ctr:0.94},{l:'35-44',p:27.20,ctr:0.92},{l:'45-54',p:23.60,ctr:0.92},{l:'55-64',p:9.85,ctr:1.05},{l:'>65',p:2.74,ctr:1.08}],
+        creatives: [{l:'300x600',p:55.50,ctr:0.92},{l:'300x250',p:37.45,ctr:0.72},{l:'320x100',p:5.58,ctr:1.15},{l:'728x90',p:1.47,ctr:2.45}],
+        interests: [{l:'News',p:49.74,ctr:0.72},{l:'Local News',p:31.27,ctr:0.94},{l:'Health & Fitness',p:13.19,ctr:1.35},{l:'Family & Parenting',p:10.73,ctr:0.92}],
+        locations: [{l:'Zona Sabana Perdida',p:100,ctr:0.90}],
+        visitsGeo: [{geo:'Lab Amadita - Sabana Perdida',v30:1649,v50:2980,v100:13400}],
+        conn: [{l:'Wi-Fi',p:54.69,ctr:0.88},{l:'4G',p:15.27,ctr:0.96},{l:'Desconocida',p:13.03,ctr:0.75},{l:'2G',p:11.74,ctr:1.12}],
+        os: [{l:'Android',p:64.33,ctr:0.90},{l:'iOS',p:35.67,ctr:0.90}],
+        peaks: {days:'Domingo (~1.15% CTR) · Viernes (mayor volumen)', hours:'11:00 AM – 12:00 PM (~1.18% CTR)'},
+        prints: [
+          {
+            file: 'DO2605000 Lab Amadita - Sabana Perdida - Display - DR - Mayo (1).png',
+            media: 'El Nacional',
+            size: 'Display Banner Móvil',
+            title: 'Expectativa Sabana Perdida · Pronto más cerca de ti'
+          }
+        ],
+        insight: 'Alta tasa de conversión física (11.1% sobre usuarios únicos) en fase de expectativa, con 1,649 visitas a 30m.'
+      },
+      {
+        id: 8, code: 'DO2604010', name: 'Sucursal Haina (Abr–May)', period: 'Abr 15 – May 31, 2026', format: 'Display', cat: 'Sucursal Haina',
+        imp: 96620, clicks: 678, ctr: 0.70, uu: 39180, v30: 3343, v50: null, v100: null,
+        meses: [{m:'Abr',imp:32207,clicks:226,vis:1114},{m:'May',imp:64413,clicks:452,vis:2229}],
+        gender: [{l:'Hombres',p:50.09,ctr:0.73},{l:'Mujeres',p:49.91,ctr:0.67}],
+        age: [{l:'18-24',p:15.43,ctr:0.58},{l:'25-34',p:23.94,ctr:0.75},{l:'35-44',p:24.72,ctr:0.76},{l:'45-54',p:22.81,ctr:0.70},{l:'55-64',p:10.52,ctr:0.65},{l:'>65',p:2.58,ctr:0.64}],
+        creatives: [{l:'320x50 (v1)',p:58.64,ctr:0.75},{l:'320x50 (v2)',p:15.28,ctr:0.77},{l:'300x600 (v1)',p:11.44,ctr:0.50},{l:'300x250',p:6.34,ctr:0.44},{l:'Otros (5)',p:8.30,ctr:0.91}],
+        interests: [{l:'Business',p:44.00,ctr:0.88},{l:'Society',p:15.27,ctr:0.87},{l:'News',p:15.07,ctr:0.31},{l:'Local News',p:9.50,ctr:0.35}],
+        locations: [{l:'Zona Haina / Plaza JYA',p:100,ctr:0.70}],
+        visitsGeo: [{geo:'Plaza JYA (Bajos de Haina)',v30:3343,v50:5920,v100:26400}],
+        conn: [{l:'2G',p:36.98,ctr:0.71},{l:'Wi-Fi',p:33.75,ctr:0.59},{l:'4G',p:20.90,ctr:0.90},{l:'Desconocida',p:5.48,ctr:0.60}],
+        os: [{l:'Android',p:81.81,ctr:0.76},{l:'iOS',p:18.19,ctr:0.43}],
+        peaks: {days:'Viernes (~0.88% CTR) · Fin de semana (mayor volumen)', hours:'9:00 PM – 10:00 PM (>1.0% CTR)'},
+        prints: [
+          {
+            file: 'DO2604010 Lab Amadita - Sucursal Haina - Display - DR - Abril.png',
+            media: 'La República',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Haina · Plaza JyA, Bajos de Haina'
+          }
+        ],
+        insight: 'Arranque contundente en Haina con 3,343 visitas a 30m en Plaza JYA. Business lideró en afinidad (0.88% CTR) y Android superó a iOS (0.76% vs 0.43%).'
+      },
+      {
+        id: 9, code: 'DO2605006', name: 'Sucursal Friusa (Mayo)', period: 'May 1 – May 31, 2026', format: 'Display', cat: 'Sucursal Friusa',
+        imp: 82179, clicks: 1597, ctr: 1.94, uu: 36604, v30: 2052, v50: null, v100: null,
+        meses: [{m:'May',imp:82179,clicks:1597,vis:2052}],
+        gender: [{l:'Mujeres',p:50.45,ctr:1.10},{l:'Hombres',p:49.55,ctr:1.00}],
+        age: [{l:'18-24',p:15.58,ctr:1.12},{l:'25-34',p:22.84,ctr:1.06},{l:'35-44',p:24.29,ctr:1.02},{l:'45-54',p:23.22,ctr:1.03},{l:'55-64',p:11.16,ctr:1.08},{l:'>65',p:2.92,ctr:0.95}],
+        creatives: [{l:'300x250',p:38.25,ctr:0.65},{l:'300x600',p:31.90,ctr:2.15},{l:'728x90',p:23.30,ctr:0.60},{l:'320x100',p:6.56,ctr:0.35}],
+        interests: [{l:'Health & Fitness',p:36.63,ctr:0.75},{l:'Shopping',p:36.55,ctr:1.95},{l:'Arts & Entertainment',p:17.52,ctr:0.62},{l:'Society',p:12.30,ctr:2.05}],
+        locations: [{l:'Zona Friusa / Plaza Doña Francisquita',p:100,ctr:1.05}],
+        visitsGeo: [{geo:'Plaza Doña Francisquita',v30:1580,v50:2810,v100:12600}],
+        conn: [{l:'Wi-Fi',p:58.73,ctr:0.90},{l:'2G',p:15.35,ctr:2.15},{l:'4G',p:12.76,ctr:1.12}],
+        os: [{l:'Android',p:63.66,ctr:1.32},{l:'iOS',p:36.33,ctr:0.58}],
+        peaks: {days:'Lunes (~1.55%) y Domingo (~1.48% CTR)', hours:'10:00 PM y 12:00 PM – 2:00 PM'},
+        prints: [
+          {
+            file: 'DO2605006 Lab Amadita - Sucursal Friusa - Display - DR - Mayo (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Nueva Sucursal Friusa · Horarios Extendidos'
+          }
+        ],
+        insight: 'Tercera ola en Friusa manteniendo CTR sobre 1% (1.05%) y 1,580 visitas físicas adicionales en Plaza Doña Francisquita.'
+      },
+      {
+        id: 10, code: 'DO2605001', name: 'Sucursal Puerto Plata (Mayo)', period: 'May 1 – May 31, 2026', format: 'Display', cat: 'Sucursal Puerto Plata',
+        imp: 77729, clicks: 428, ctr: 0.55, uu: 23223, v30: 2110, v50: null, v100: null,
+        meses: [{m:'May',imp:77729,clicks:428,vis:2110}],
+        gender: [{l:'Mujeres',p:50.26,ctr:0.58},{l:'Hombres',p:49.74,ctr:0.52}],
+        age: [{l:'18-24',p:14.14,ctr:0.55},{l:'25-34',p:23.25,ctr:0.59},{l:'35-44',p:25.77,ctr:0.50},{l:'45-54',p:23.55,ctr:0.56},{l:'55-64',p:10.47,ctr:0.58},{l:'>65',p:2.81,ctr:0.55}],
+        creatives: [{l:'300x600',p:52.16,ctr:0.48},{l:'336x280',p:16.31,ctr:0.48},{l:'300x250',p:15.96,ctr:0.42},{l:'728x90',p:9.49,ctr:1.31},{l:'320x100',p:6.08,ctr:0.49}],
+        interests: [{l:'News',p:46.57,ctr:0.31},{l:'Local News',p:29.83,ctr:0.41},{l:'Health & Fitness',p:10.30,ctr:1.10},{l:'Arts & Entertainment',p:7.33,ctr:1.39}],
+        locations: [{l:'Zona Puerto Plata',p:100,ctr:0.55}],
+        visitsGeo: [{geo:'Lab Amadita Puerto Plata',v30:2214,v50:3950,v100:17800}],
+        conn: [{l:'Wi-Fi',p:58.78,ctr:0.58},{l:'2G',p:11.67,ctr:0.62},{l:'4G',p:11.65,ctr:0.66}],
+        os: [{l:'Android',p:63.92,ctr:0.54},{l:'iOS',p:36.08,ctr:0.57}],
+        peaks: {days:'Lunes (~0.65% CTR) y Sábado/Domingo (~0.60%)', hours:'1:00 AM y 9:00 PM (~0.95% CTR)'},
+        prints: [
+          {
+            file: 'DO2605001 Lab Amadita - Sucursal Puerto Plata - Display - DR - Mayo (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Puerto Plata · Av. Manolo Tavárez Justo'
+          }
+        ],
+        insight: 'Segunda ola en Puerto Plata generando 2,214 visitas físicas a 30m. El formato 728x90 (1.31% CTR) y Arts & Entertainment (1.39%) lideraron.'
+      },
+      {
+        id: 11, code: 'DO2605012', name: 'Sucursal Nagua (Vacunas May–Jun)', period: '21/05 – 21/06/2026', format: 'Display', cat: 'Sucursal Nagua',
+        imp: 45947, clicks: 503, ctr: 1.09, uu: 15552, v30: 1105, v50: 2671, v100: 3157,
+        meses: [{m:'May',imp:20660,clicks:293,vis:726},{m:'Jun',imp:25287,clicks:210,vis:379}],
+        gender: [{l:'Mujeres',p:50.83,ctr:1.11},{l:'Hombres',p:49.17,ctr:1.08}],
+        age: [{l:'18-24',p:14.99,ctr:1.04},{l:'25-34',p:23.52,ctr:1.15},{l:'35-44',p:24.79,ctr:1.05},{l:'45-54',p:23.11,ctr:1.14},{l:'55-64',p:10.75,ctr:1.19},{l:'>65',p:2.85,ctr:0.68}],
+        creatives: [{l:'300x250',p:40.93,ctr:0.61},{l:'300x600 (3.59% May / 1.10% Jun)',p:27.89,ctr:2.22},{l:'728x90',p:26.82,ctr:1.02},{l:'320x100',p:4.36,ctr:1.40}],
+        interests: [{l:'Family & Parenting',p:34.76,ctr:2.22},{l:'Health & Fitness',p:24.11,ctr:1.93},{l:'Society',p:22.00,ctr:1.10},{l:'Hobbies & Interests',p:15.06,ctr:0.93}],
+        locations: [{l:'Sucursal Nagua zone',p:51.02,ctr:1.44},{l:'Nagua, María Trinidad Sánchez',p:48.98,ctr:1.39}],
+        visitsGeo: [{geo:'Sucursal Nagua (May: 726 · Jun: 379)',v30:1105,v50:2671,v100:3157}],
+        conn: [{l:'Wi-Fi / Otros',p:68.4,ctr:0.92},{l:'2G',p:19.7,ctr:1.92},{l:'4G',p:4.7,ctr:1.35}],
+        os: [{l:'Android',p:59.08,ctr:1.42},{l:'iOS',p:40.92,ctr:0.69}],
+        peaks: {days:'Jueves en Mayo (~3.08%) · Miércoles en Junio (~1.67%)', hours:'8:00 AM (~2.2%) y 5:00 PM – 6:00 PM (~2.1%)'},
+        prints: [
+          {
+            file: 'DO2605012 Lab Amadita - Sucursal Nagua - Display - DR - Mayo (1).png',
+            media: 'El Nacional',
+            size: 'Display 300x600',
+            title: 'Centro de Vacunación Nagua · Policlínico Unión'
+          }
+        ],
+        insight: 'Consolidado bimestral en Nagua con 1,105 visitas a 30m. El formato 300x600 (3.59% CTR en mayo / 1.10% en junio) y Family & Parenting (2.22%) encabezaron.'
+      },
+      {
+        id: 12, code: 'DO2605020', name: 'Sucursal Santiago (May–Jun)', period: '29/05 – 26/06/2026', format: 'Display', cat: 'Sucursal Santiago',
+        imp: 84196, clicks: 1052, ctr: 1.25, uu: 55998, v30: 4036, v50: 7183, v100: 33700,
+        meses: [{m:'May',imp:27525,clicks:344,vis:2042},{m:'Jun',imp:56671,clicks:708,vis:1994}],
+        gender: [{l:'Mujeres',p:50.53,ctr:1.29},{l:'Hombres',p:49.47,ctr:1.21}],
+        age: [{l:'18-24',p:14.25,ctr:0.98},{l:'25-34',p:23.12,ctr:1.31},{l:'35-44',p:25.95,ctr:1.18},{l:'45-54',p:23.25,ctr:1.42},{l:'55-64',p:10.65,ctr:1.36},{l:'>65',p:2.79,ctr:0.98}],
+        creatives: [{l:'320x50 (v1)',p:57.23,ctr:1.00},{l:'320x50 (v2)',p:22.60,ctr:0.85},{l:'300x600 (v1)',p:5.26,ctr:2.55},{l:'300x600 (v2)',p:5.06,ctr:3.29},{l:'728x90',p:4.61,ctr:0.90},{l:'Otros (3)',p:5.24,ctr:2.77}],
+        interests: [{l:'Shopping',p:58.76,ctr:1.37},{l:'Hobbies & Interests',p:35.99,ctr:1.53},{l:'Family & Parenting',p:25.86,ctr:1.51},{l:'Arts & Entertainment',p:17.68,ctr:0.96}],
+        locations: [{l:'Zona Santiago (Reparto Panorama)',p:100,ctr:1.25}],
+        visitsGeo: [{geo:'Lab Amadita Santiago (May: 2,042 · Jun: 1,994)',v30:4036,v50:7183,v100:33700}],
+        conn: [{l:'Wi-Fi',p:64.47,ctr:1.33},{l:'2G',p:14.78,ctr:0.88},{l:'4G',p:13.64,ctr:1.34}],
+        os: [{l:'Android',p:79.85,ctr:1.38},{l:'iOS',p:20.15,ctr:0.74}],
+        peaks: {days:'Lunes (~1.70% CTR) y Viernes (~1.55% CTR)', hours:'4:00 PM (~2.10%) y 1:00 PM – 2:00 PM (~1.80%)'},
+        prints: [
+          {
+            file: 'DO2605020 Lab Amadita - Sucursal Santiago - Display - DR - Junio (1).png',
+            media: 'El Nacional',
+            size: 'Display 300x600',
+            title: 'Nueva Sucursal Santiago · Av. 27 de Febrero, Reparto Panorama'
+          }
+        ],
+        insight: 'Récord anual de visitas físicas en una sola campaña individual: 4,036 visitas a 30m con CTR constante de 1.25%. 300x600 alcanzó 3.29% y 2.55% CTR.'
+      },
+      {
+        id: 13, code: 'DO2606000', name: 'Sucursal Puerto Plata (Junio)', period: '02/06 – 30/06/2026', format: 'Display', cat: 'Sucursal Puerto Plata',
+        imp: 58301, clicks: 502, ctr: 0.86, uu: 18126, v30: 1562, v50: 2770, v100: 12992,
+        meses: [{m:'Jun',imp:58301,clicks:502,vis:1562}],
+        gender: [{l:'Mujeres',p:50.82,ctr:0.95},{l:'Hombres',p:49.18,ctr:0.77}],
+        age: [{l:'18-24',p:13.94,ctr:0.95},{l:'25-34',p:22.77,ctr:1.00},{l:'35-44',p:26.04,ctr:0.88},{l:'45-54',p:23.58,ctr:0.70},{l:'55-64',p:10.80,ctr:0.90},{l:'>65',p:2.86,ctr:0.30}],
+        creatives: [{l:'300x600',p:27.79,ctr:0.85},{l:'300x250',p:25.50,ctr:0.53},{l:'336x280',p:24.76,ctr:0.53},{l:'728x90',p:12.96,ctr:2.25},{l:'320x100',p:8.99,ctr:0.74}],
+        interests: [{l:'Health & Fitness',p:19.65,ctr:0.67},{l:'News',p:17.95,ctr:0.32},{l:'Society',p:13.58,ctr:0.81},{l:'Arts & Entertainment',p:11.16,ctr:2.04},{l:'Business',p:10.10,ctr:1.02}],
+        locations: [{l:'Zona Puerto Plata',p:100,ctr:0.86}],
+        visitsGeo: [{geo:'Lab Amadita Puerto Plata',v30:1562,v50:2770,v100:12992}],
+        conn: [{l:'Wi-Fi',p:60.69,ctr:0.92},{l:'2G',p:14.63,ctr:0.79},{l:'4G',p:12.50,ctr:0.75}],
+        os: [{l:'Android',p:65.86,ctr:0.75},{l:'iOS',p:34.13,ctr:1.07}],
+        peaks: {days:'Jueves (~1.29% CTR) · Viernes (mayor volumen)', hours:'12:00 AM, 11:00 AM y 3:00 PM (>1.25% CTR)'},
+        prints: [
+          {
+            file: 'DO2606000 Lab Amadita - Sucursal Puerto Plata - Display - DR - Junio (2).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Nueva Sucursal Puerto Plata · Horarios Extendidos'
+          }
+        ],
+        insight: 'Mejor CTR de las 3 olas en Puerto Plata (0.86%). iOS superó a Android (1.07% vs 0.75%), 728x90 repitió líder (2.25%) y Arts & Entertainment llegó a 2.04%.'
+      },
+      {
+        id: 14, code: 'DO2606004', name: 'Sucursal Haina (Jun–Jul)', period: '08/06 – 08/07/2026', format: 'Display', cat: 'Sucursal Haina',
+        imp: 84216, clicks: 409, ctr: 0.49, uu: 37638, v30: 2697, v50: 4816, v100: 22578,
+        meses: [{m:'Jun',imp:50546,clicks:264,vis:1817},{m:'Jul',imp:33670,clicks:145,vis:880}],
+        gender: [{l:'Mujeres',p:50.58,ctr:0.47},{l:'Hombres',p:49.42,ctr:0.50}],
+        age: [{l:'18-24',p:13.75,ctr:0.53},{l:'25-34',p:22.10,ctr:0.54},{l:'35-44',p:26.02,ctr:0.44},{l:'45-54',p:24.01,ctr:0.47},{l:'55-64',p:10.99,ctr:0.48},{l:'>65',p:3.12,ctr:0.38}],
+        creatives: [{l:'300x600 (v1)',p:25.57,ctr:0.41},{l:'320x50 (v1)',p:20.04,ctr:0.55},{l:'300x600 (v2)',p:17.61,ctr:0.29},{l:'320x50 (v2)',p:16.09,ctr:0.39},{l:'300x250',p:11.00,ctr:0.56},{l:'Otros (5)',p:9.69,ctr:0.97}],
+        interests: [{l:'News',p:31.88,ctr:0.35},{l:'Local News',p:27.18,ctr:0.39},{l:'Business',p:21.35,ctr:0.60},{l:'Society',p:19.59,ctr:0.50}],
+        locations: [{l:'Zona Haina / Plaza JYA',p:100,ctr:0.49}],
+        visitsGeo: [{geo:'Plaza JYA (Jun: 1,817 · Jul: 880)',v30:2697,v50:4816,v100:22578}],
+        conn: [{l:'Wi-Fi',p:58.94,ctr:0.41},{l:'4G',p:20.79,ctr:0.62},{l:'Desconocida',p:9.80,ctr:0.56},{l:'2G',p:4.92,ctr:0.89}],
+        os: [{l:'Android',p:74.22,ctr:0.54},{l:'iOS',p:25.78,ctr:0.34}],
+        peaks: {days:'Lunes (~0.70% CTR) y Miércoles (~0.56% CTR)', hours:'3:00 PM (~0.91%) y 9:00 AM (~0.64% CTR)'},
+        prints: [
+          {
+            file: 'DO2606004 Lab Amadita - Sucursal Haina - Display - DR - Junio (1).png',
+            media: 'El Día',
+            size: 'Display 320x100',
+            title: 'Nueva Sucursal Haina · ¡Donde tú estás, ahí estamos!'
+          }
+        ],
+        insight: 'Segunda ola en Haina con 2,697 visitas a 30m (7.2% sobre UU). Business repitió como interés top (0.60% CTR) y 4G superó al Wi-Fi (0.62% vs 0.41%).'
+      },
+      {
+        id: 15, code: 'DO2606009', name: 'Sucursal Nagua (Jun–Jul)', period: '22/06 – 22/07/2026', format: 'Display', cat: 'Sucursal Nagua',
+        imp: 51023, clicks: 404, ctr: 0.79, uu: 22823, v30: 2754, v50: 4907, v100: 22966,
+        meses: [{m:'Jun',imp:22967,clicks:139,vis:2015},{m:'Jul',imp:28056,clicks:265,vis:739}],
+        gender: [{l:'Mujeres',p:50.39,ctr:0.76},{l:'Hombres',p:49.61,ctr:0.82}],
+        age: [{l:'18-24',p:13.99,ctr:0.85},{l:'25-34',p:21.45,ctr:0.59},{l:'35-44',p:25.22,ctr:0.82},{l:'45-54',p:24.10,ctr:0.75},{l:'55-64',p:11.93,ctr:1.02},{l:'>65',p:3.31,ctr:1.12}],
+        creatives: [{l:'300x600',p:24.70,ctr:0.41},{l:'300x250 (v1)',p:20.80,ctr:0.49},{l:'300x250 (v2)',p:14.21,ctr:0.43},{l:'728x90',p:13.41,ctr:1.24},{l:'320x100',p:11.26,ctr:1.57},{l:'Otros (3)',p:15.61,ctr:1.18}],
+        interests: [{l:'News',p:22.77,ctr:0.34},{l:'Arts & Entertainment',p:19.30,ctr:1.33},{l:'Local News',p:19.01,ctr:0.28},{l:'Health & Fitness',p:12.28,ctr:0.65},{l:'Society',p:9.80,ctr:1.10}],
+        locations: [{l:'Zona Nagua',p:100,ctr:0.79}],
+        visitsGeo: [{geo:'Sucursal Nagua (Jun: 2,015 · Jul: 739)',v30:2754,v50:4907,v100:22966}],
+        conn: [{l:'Wi-Fi',p:58.57,ctr:0.77},{l:'2G',p:15.54,ctr:1.10},{l:'Otros',p:14.79,ctr:0.56},{l:'Desconocida',p:8.95,ctr:0.83}],
+        os: [{l:'Android',p:71.37,ctr:0.88},{l:'iOS',p:28.62,ctr:0.57}],
+        peaks: {days:'Sábado (~1.07% CTR) y Martes (~1.05% CTR)', hours:'10:00 AM (~1.50%), 8:00 PM y 10:00 PM (~1.42%)'},
+        prints: [
+          {
+            file: 'DO2606009 Lab Amadita - Sucursal Nagua - Display - DR - Junio (1).png',
+            media: 'Diario Libre',
+            size: 'Display 300x250',
+            title: 'Centro de Vacunación Nagua · Policlínico Unión'
+          }
+        ],
+        insight: 'Tasa de conversión física récord de 12.1% sobre usuarios únicos (2,754 visitas a 30m). Los adultos mayores (>65 años: 1.12% CTR) y el formato 320x100 (1.57% CTR) lideraron.'
+      },
+      {
+        id: 16, code: 'DO2606008', name: 'Sucursal Santiago (Jun–Jul)', period: '30/06 – 30/07/2026', format: 'Display', cat: 'Sucursal Santiago',
+        imp: 71927, clicks: 511, ctr: 0.71, uu: 29711, v30: 3102, v50: 5510, v100: 25817,
+        meses: [{m:'Jun',imp:15815,clicks:92,vis:1486},{m:'Jul',imp:56112,clicks:419,vis:1616}],
+        gender: [{l:'Mujeres',p:50.42,ctr:0.74},{l:'Hombres',p:49.58,ctr:0.68}],
+        age: [{l:'18-24',p:13.50,ctr:0.62},{l:'25-34',p:22.28,ctr:0.72},{l:'35-44',p:25.95,ctr:0.69},{l:'45-54',p:24.27,ctr:0.72},{l:'55-64',p:11.04,ctr:0.88},{l:'>65',p:2.97,ctr:0.51}],
+        creatives: [{l:'320x50 (v1)',p:61.41,ctr:0.63},{l:'320x50 (v2)',p:18.42,ctr:0.55},{l:'728x90',p:6.94,ctr:1.60},{l:'320x100',p:5.18,ctr:1.21},{l:'300x600',p:4.49,ctr:0.53}],
+        interests: [{l:'Health & Fitness',p:31.82,ctr:0.72},{l:'Hobbies & Interests',p:20.12,ctr:0.53},{l:'Arts & Entertainment',p:17.02,ctr:0.93},{l:'Society',p:11.41,ctr:0.93},{l:'Family & Parenting',p:10.01,ctr:1.08}],
+        locations: [{l:'Zona Santiago (Reparto Panorama)',p:100,ctr:0.71}],
+        visitsGeo: [{geo:'Sucursal Santiago (Jun: 1,486 · Jul: 1,616)',v30:3102,v50:5510,v100:25817}],
+        conn: [{l:'Wi-Fi',p:47.43,ctr:0.65},{l:'2G',p:41.54,ctr:0.77},{l:'Otros',p:6.58,ctr:0.55},{l:'Desconocida',p:4.08,ctr:1.02}],
+        os: [{l:'Android',p:74.00,ctr:0.78},{l:'iOS',p:25.99,ctr:0.52}],
+        peaks: {days:'Lunes (~0.99% CTR) y Viernes (~0.90% CTR)', hours:'12:00 AM (~1.22%), 4:00 PM (~1.03%) y 9:00 PM (~0.99%)'},
+        prints: [
+          {
+            file: 'DO2606008 Lab Amadita - Sucursal Santiago - Display - DR - Julio (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Nueva Sucursal Santiago · Av. 27 de Febrero'
+          }
+        ],
+        insight: 'Segunda ola en Santiago con 3,102 visitas (10.4% sobre UU), sumando 7,138 visitas acumuladas. 728x90 (1.60% CTR) y Family & Parenting (1.08%) encabezaron.'
+      },
+      {
+        id: 17, code: 'DO2606007', name: 'Sabana Perdida (Jun–Ago)', period: '16/06 – 15/08/2026', format: 'Display', cat: 'Sabana Perdida',
+        imp: 113249, clicks: 487, ctr: 0.43, uu: 41431, v30: 4094, v50: 7263, v100: 34056,
+        meses: [{m:'Jun',imp:26021,clicks:93,vis:864},{m:'Jul',imp:56621,clicks:244,vis:2325},{m:'Ago',imp:30607,clicks:150,vis:905}],
+        gender: [{l:'Mujeres',p:50.61,ctr:0.42},{l:'Hombres',p:49.39,ctr:0.44}],
+        age: [{l:'18-24',p:13.93,ctr:0.43},{l:'25-34',p:21.79,ctr:0.41},{l:'35-44',p:25.98,ctr:0.44},{l:'45-54',p:24.02,ctr:0.44},{l:'55-64',p:11.22,ctr:0.40},{l:'>65',p:3.05,ctr:0.40}],
+        creatives: [{l:'300x600',p:47.79,ctr:0.36},{l:'300x250',p:35.87,ctr:0.29},{l:'320x100',p:12.31,ctr:0.59},{l:'728x90 (hasta 3.11%)',p:4.03,ctr:2.41}],
+        interests: [{l:'News',p:30.20,ctr:0.36},{l:'Local News',p:28.01,ctr:0.47},{l:'Health & Fitness',p:18.80,ctr:1.56},{l:'Hobbies & Interests',p:6.95,ctr:0.84}],
+        locations: [{l:'Zona Sabana Perdida (4 Tramos Quincenales)',p:100,ctr:0.43}],
+        visitsGeo: [{geo:'Tramo 1 · Junio (16-30 Jun)',v30:864,v50:1534,v100:7187},{geo:'Tramo 2 · Julio 1 (01-15 Jul)',v30:1005,v50:1779,v100:8346},{geo:'Tramo 3 · Julio 2 (16-30 Jul)',v30:1320,v50:2346,v100:11007},{geo:'Tramo 4 · Agosto (01-15 Ago)',v30:905,v50:1604,v100:7516}],
+        conn: [{l:'Wi-Fi',p:56.60,ctr:0.47},{l:'4G',p:14.50,ctr:0.37},{l:'2G',p:14.30,ctr:0.81}],
+        os: [{l:'Android',p:72.88,ctr:0.49},{l:'iOS',p:27.12,ctr:0.28}],
+        peaks: {days:'Jueves y Sábado (mejor CTR en los 4 tramos)', hours:'12:00 PM, 4:00 PM y 8:00 PM'},
+        prints: [
+          {
+            file: 'DO2606007 Lab Amadita - Sabana Perdida - Display - DR - Junio (1).png',
+            media: 'CNN Español',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Sabana Perdida · Carretera La Victoria'
+          }
+        ],
+        insight: 'Consolidado de 4 quincenas con 4,094 visitas físicas (9.9% sobre UU). El formato 728x90 cerró invicto en los 4 tramos promediando 2.41% CTR (3.11% en agosto).'
+      },
+      {
+        id: 18, code: 'DO2607005', name: 'Sucursal Haina (Jul–Ago)', period: '01/07 – 09/08/2026', format: 'Display', cat: 'Sucursal Haina',
+        imp: 82026, clicks: 631, ctr: 0.77, uu: 50698, v30: 2255, v50: 4011, v100: 18770,
+        meses: [{m:'Jul',imp:50500,clicks:359,vis:1712},{m:'Ago',imp:31526,clicks:272,vis:543}],
+        gender: [{l:'Hombres',p:50.03,ctr:0.78},{l:'Mujeres',p:49.97,ctr:0.76}],
+        age: [{l:'18-24',p:13.50,ctr:0.70},{l:'25-34',p:22.15,ctr:0.77},{l:'35-44',p:26.16,ctr:0.78},{l:'45-54',p:24.31,ctr:0.77},{l:'55-64',p:10.91,ctr:0.89},{l:'>65',p:2.97,ctr:0.53}],
+        creatives: [{l:'320x50 (v1)',p:27.45,ctr:0.58},{l:'320x50 (v2)',p:18.41,ctr:0.56},{l:'320x50 (v3)',p:17.05,ctr:0.77},{l:'728x90',p:11.42,ctr:1.23},{l:'300x600',p:7.29,ctr:0.37},{l:'Otros (13)',p:18.39,ctr:1.13}],
+        interests: [{l:'Health & Fitness',p:28.22,ctr:0.66},{l:'Arts & Entertainment',p:19.71,ctr:1.19},{l:'Family & Parenting',p:10.86,ctr:1.15},{l:'Hobbies & Interests',p:10.75,ctr:0.66}],
+        locations: [{l:'Zona Haina / Plaza JYA',p:100,ctr:0.77}],
+        visitsGeo: [{geo:'Plaza JYA (Jul: 1,712 · Ago: 543)',v30:2255,v50:4011,v100:18770}],
+        conn: [{l:'Wi-Fi',p:55.81,ctr:0.77},{l:'4G',p:17.66,ctr:0.64},{l:'2G',p:17.52,ctr:0.90}],
+        os: [{l:'Android',p:84.66,ctr:0.82},{l:'iOS',p:15.33,ctr:0.52}],
+        peaks: {days:'Domingo (~1.00% CTR) y Miércoles (~0.96% CTR)', hours:'3:00 PM (~1.58%) y 9:00 PM (~1.25% CTR)'},
+        prints: [
+          {
+            file: 'DO2607005 Lab Amadita - Sucursal Haina - Display - DR - Julio (1).png',
+            media: 'La República',
+            size: 'Display 300x250',
+            title: 'Nueva Sucursal Haina · Plaza JyA, Bajos de Haina'
+          }
+        ],
+        insight: 'Tercera ola en Haina con el mejor CTR de la sucursal (0.77%, 0.86% en agosto), llevando a Plaza JYA al #1 anual acumulado con 8,295 visitas presenciales.'
+      },
+      {
+        id: 19, code: 'DO2607007', name: 'Sucursal Nagua (Jul–Ago)', period: '23/07 – 23/08/2026', format: 'Display', cat: 'Sucursal Nagua',
+        imp: 50783, clicks: 599, ctr: 1.18, uu: 41533, v30: 2075, v50: 3696, v100: 17313,
+        meses: [{m:'Jul',imp:22728,clicks:289,vis:1266},{m:'Ago',imp:28055,clicks:310,vis:809}],
+        gender: [{l:'Hombres',p:50.15,ctr:1.19},{l:'Mujeres',p:49.85,ctr:1.17}],
+        age: [{l:'18-24',p:13.18,ctr:1.43},{l:'25-34',p:22.78,ctr:1.24},{l:'35-44',p:26.50,ctr:1.02},{l:'45-54',p:24.28,ctr:1.20},{l:'55-64',p:10.40,ctr:1.21},{l:'>65',p:2.86,ctr:0.69}],
+        creatives: [{l:'300x250 (v1)',p:21.39,ctr:0.50},{l:'300x250 (v2)',p:17.06,ctr:0.58},{l:'320x100 (v1)',p:17.04,ctr:1.34},{l:'320x100 (v2)',p:14.68,ctr:1.58},{l:'728x90',p:12.19,ctr:1.41},{l:'Otros (3)',p:17.64,ctr:1.94}],
+        interests: [{l:'Arts & Entertainment',p:43.67,ctr:1.26},{l:'Health & Fitness',p:25.96,ctr:1.15},{l:'Business',p:17.26,ctr:0.34},{l:'Family & Parenting',p:10.02,ctr:0.39}],
+        locations: [{l:'Zona Nagua',p:100,ctr:1.18}],
+        visitsGeo: [{geo:'Sucursal Nagua (Jul: 1,266 · Ago: 809)',v30:2075,v50:3696,v100:17313}],
+        conn: [{l:'Wi-Fi',p:75.39,ctr:1.22},{l:'4G',p:11.12,ctr:1.13},{l:'Desconocida',p:10.70,ctr:0.99}],
+        os: [{l:'Android',p:89.24,ctr:1.24},{l:'iOS',p:10.73,ctr:0.64}],
+        peaks: {days:'Lunes (~1.58% CTR) y Sábado (~1.35% CTR)', hours:'1:00 PM – 2:00 PM (~1.52%) y 4:00 PM – 9:00 PM (~1.30%)'},
+        prints: [
+          {
+            file: 'DO2607007 Lab Amadita - Sucursal Nagua - Display - DR - Julio (1).png',
+            media: 'El Nacional',
+            size: 'Display 300x600',
+            title: 'Centro de Vacunación Nagua · Policlínico Unión'
+          }
+        ],
+        insight: 'Mejor CTR y alcance en Nagua (1.18% CTR y 41,533 UU). El segmento joven 18-24 años (1.43% CTR) y Arts & Entertainment (1.26% CTR) impulsaron los resultados.'
+      },
+      {
+        id: 20, code: 'DO2608002', name: 'Lactancia Amadita Mujer (Agosto)', period: '04/08 – 31/08/2026', format: 'Display', cat: 'Amadita Mujer',
+        imp: 78988, clicks: 548, ctr: 0.69, uu: 57143, v30: 2205, v50: 3875, v100: 18412,
+        meses: [{m:'Ago',imp:78988,clicks:548,vis:2205}],
+        gender: [{l:'Mujeres',p:100,ctr:0.69}],
+        age: [{l:'18-24',p:13.10,ctr:0.78},{l:'25-34',p:22.64,ctr:0.71},{l:'35-44',p:27.39,ctr:0.61},{l:'45-54',p:23.80,ctr:0.82},{l:'55-64',p:10.31,ctr:0.45},{l:'>65',p:2.75,ctr:0.78}],
+        creatives: [{l:'Fertilidad 320x50',p:67.11,ctr:0.46},{l:'Fertilidad 300x250',p:8.06,ctr:0.60},{l:'Fertilidad 320x100',p:7.08,ctr:1.45},{l:'Fertilidad 728x90',p:6.87,ctr:1.27},{l:'Lactancia 320x50',p:5.28,ctr:0.72},{l:'Otros (6)',p:5.60,ctr:1.97}],
+        interests: [{l:'Health & Fitness',p:27.30,ctr:0.78},{l:'Arts & Entertainment',p:19.31,ctr:0.90},{l:'Hobbies & Interests',p:17.85,ctr:0.62},{l:'Family & Parenting',p:9.00,ctr:0.66}],
+        locations: [{l:'Santiago Restauración zone',p:3.97,ctr:1.21},{l:'María Auxiliadora zone',p:3.59,ctr:0.95},{l:'Santiago Plaza Texas zone',p:3.50,ctr:0.98},{l:'Farmacia Carol Delgado zone',p:3.44,ctr:0.81},{l:'Sambil zone',p:3.26,ctr:0.62},{l:'Otras 77 zonas',p:82.24,ctr:0.65}],
+        visitsGeo: [{geo:'Cresa La Esperilla',v30:57,v50:96,v100:472},{geo:'Farmacia Carol Delgado',v30:57,v50:99,v100:457},{geo:'Galería 360',v30:57,v50:94,v100:450},{geo:'Ozama',v30:57,v50:85,v100:421},{geo:'San Vicente',v30:56,v50:105,v100:485},{geo:'Arroyo Hondo Plaza Botanika',v30:55,v50:95,v100:443},{geo:'Cruz Jiminián',v30:55,v50:98,v100:462},{geo:'Departamento Domicilios',v30:55,v50:94,v100:455}],
+        conn: [{l:'Wi-Fi',p:76.27,ctr:0.72},{l:'4G',p:15.33,ctr:0.51},{l:'Desconocida',p:6.37,ctr:0.91}],
+        os: [{l:'Android',p:87.55,ctr:0.73},{l:'iOS',p:12.43,ctr:0.41}],
+        peaks: {days:'Jueves (~0.84% CTR) y Martes (~0.78% CTR)', hours:'2:00 PM (~1.32% CTR) a 5:00 PM (>1.0%)'},
+        prints: [
+          {
+            file: 'DO2608002 Lab Amadita - Lactancia - Display - DR - Agosto 2.png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Salud Reproductiva / Fertilidad · Amadita Mujer'
+          },
+          {
+            file: 'DO2608002 Lab Amadita - Lactancia - Display - DR - Agosto.png',
+            media: 'El Nacional',
+            size: 'Display 300x600',
+            title: 'Lactancia Amadita Mujer · Lactar también es cuidar de ti'
+          }
+        ],
+        insight: 'Segmentación 100% femenina con 57,143 usuarias únicas y capilaridad en 82 sucursales. 320x100 (1.45%) y 728x90 (1.27%) triplicaron el CTR del 320x50.'
+      },
+      {
+        id: 21, code: 'DO2610001', name: 'Lactancia → Cáncer (Octubre)', period: '01/10 – 31/10/2026', format: 'Display', cat: 'Amadita Mujer',
+        imp: 87228, clicks: 764, ctr: 0.88, uu: 61916, v30: 2825, v50: 4940, v100: 23600,
+        meses: [{m:'Oct',imp:87228,clicks:764,vis:2825}],
+        gender: [{l:'Mujeres',p:100,ctr:0.88}],
+        age: [{l:'18-24',p:13.14,ctr:0.83},{l:'25-34',p:22.89,ctr:0.94},{l:'35-44',p:26.65,ctr:0.87},{l:'45-54',p:24.01,ctr:0.85},{l:'55-64',p:10.45,ctr:0.87},{l:'>65',p:2.87,ctr:0.96}],
+        creatives: [{l:'Fertilidad 320x50',p:48.66,ctr:0.48},{l:'Cáncer 320x100',p:14.02,ctr:1.26},{l:'Cáncer 728x90',p:9.99,ctr:1.13},{l:'Fertilidad 300x250',p:7.73,ctr:0.49},{l:'Fertilidad 728x90',p:7.51,ctr:1.77},{l:'Otros (6)',p:12.09,ctr:1.51}],
+        interests: [{l:'Arts & Entertainment',p:32.92,ctr:0.96},{l:'Style & Fashion',p:28.17,ctr:0.82},{l:'Business',p:12.21,ctr:0.33},{l:'Hobbies & Interests',p:9.07,ctr:1.02}],
+        locations: [{l:'Santiago Restauración zone',p:4.02,ctr:0.86},{l:'María Auxiliadora zone',p:3.97,ctr:0.66},{l:'Farmacia Carol Delgado zone',p:3.70,ctr:0.56},{l:'Santiago Plaza Texas zone',p:3.52,ctr:0.85},{l:'San Vicente zone (Top CTR)',p:1.67,ctr:2.12},{l:'Metro Concepción BONA',p:1.59,ctr:1.95},{l:'Los Prados zone (Top CTR)',p:0.52,ctr:2.22}],
+        visitsGeo: [{geo:'Metro Concepción BONA',v30:78,v50:132,v100:626},{geo:'San Vicente',v30:76,v50:133,v100:629},{geo:'Farmacia Carol Delgado',v30:73,v50:133,v100:598},{geo:'Cruz Jiminián',v30:71,v50:127,v100:626},{geo:'Auto Servicio Amadita',v30:71,v50:122,v100:590},{geo:'Laboratorio Principal (Gazcue)',v30:70,v50:126,v100:580}],
+        conn: [{l:'Wi-Fi',p:77.97,ctr:0.87},{l:'4G',p:14.10,ctr:0.89},{l:'Desconocida',p:5.11,ctr:0.94},{l:'3G',p:1.11,ctr:1.13}],
+        os: [{l:'Android',p:82.61,ctr:0.95},{l:'iOS',p:17.38,ctr:0.53}],
+        peaks: {days:'Jueves (~1.25% CTR) y Domingo (~1.10% CTR)', hours:'12:00 AM (~1.81%) y 5:00 PM – 6:00 PM (~1.45%)'},
+        prints: [
+          {
+            file: 'DO2610001 Lab Amadita - Lactancia - Display - DR - Octubre (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x250',
+            title: 'Etapa Lactancia / Fertilidad · Salud Reproductiva'
+          },
+          {
+            file: 'DO2610001 Lab Amadita - Lactancia - Display - DR - Octubre (2).png',
+            media: 'Listín Diario',
+            size: 'Display 300x600',
+            title: 'Etapa Prevención Cáncer · Un diagnóstico no te define'
+          }
+        ],
+        insight: 'El cambio creativo a Prevención Cáncer el 23 de octubre disparó el CTR diario por encima de 2.1%. Logró 2,825 visitas en 82 sucursales (+28.1% vs agosto).'
+      },
+      {
+        id: 22, code: 'DO2611002', name: 'Vacunación por GEO (Noviembre)', period: '04/11 – 30/11/2026', format: 'Display', cat: 'Vacunación',
+        imp: 459097, clicks: 3078, ctr: 0.67, uu: 157021, v30: 3076, v50: 4582, v100: 21390,
+        meses: [{m:'Nov',imp:459097,clicks:3078,vis:3076}],
+        gender: [{l:'Mujeres',p:100,ctr:0.67}],
+        age: [{l:'18-24',p:13.30,ctr:0.69},{l:'25-34',p:22.92,ctr:0.63},{l:'35-44',p:27.06,ctr:0.70},{l:'45-54',p:23.94,ctr:0.62},{l:'55-64',p:10.10,ctr:0.79},{l:'>65',p:2.68,ctr:0.66}],
+        creatives: [{l:'320x50',p:55.56,ctr:0.43},{l:'300x600',p:16.58,ctr:0.50},{l:'970x250',p:10.83,ctr:1.56},{l:'300x250',p:9.12,ctr:0.59},{l:'320x100',p:5.86,ctr:1.82},{l:'728x90',p:2.05,ctr:0.98}],
+        interests: [{l:'Arts & Entertainment',p:49.90,ctr:0.69},{l:'Health & Fitness',p:32.79,ctr:0.73},{l:'Family & Parenting',p:17.10,ctr:0.01},{l:'Science',p:17.10,ctr:0.01}],
+        locations: [{l:'Médico Express',p:16.62,ctr:0.66},{l:'Esperilla',p:16.55,ctr:0.74},{l:'República de Colombia',p:15.28,ctr:0.41},{l:'Sabana Perdida',p:14.96,ctr:0.64},{l:'Santiago',p:13.55,ctr:0.64},{l:'Baní',p:12.37,ctr:0.69},{l:'Haina',p:4.30,ctr:0.59},{l:'Puerto Plata',p:1.93,ctr:1.13},{l:'Villa Mella',p:1.71,ctr:1.31},{l:'Carita Feliz',p:1.39,ctr:1.00},{l:'Nagua',p:0.70,ctr:1.34},{l:'Jarabacoa',p:0.48,ctr:1.57}],
+        visitsGeo: [{geo:'Médico Express',v30:503,v50:914,v100:4262},{geo:'Sabana Perdida',v30:398,v50:704,v100:3303},{geo:'Baní',v30:366,v50:650,v100:3025},{geo:'República de Colombia',v30:341,v50:610,v100:2849},{geo:'Churchill',v30:226,v50:404,v100:1871},{geo:'Esperilla',v30:223,v50:397,v100:1869},{geo:'Carita Feliz',v30:213,v50:372,v100:1739},{geo:'Haina',v30:145,v50:260,v100:1231},{geo:'Villa Mella',v30:141,v50:242,v100:1148}],
+        conn: [{l:'Wi-Fi',p:83.07,ctr:0.67},{l:'4G',p:10.47,ctr:0.64},{l:'Desconocida',p:4.27,ctr:0.76},{l:'Ethernet',p:0.87,ctr:0.65},{l:'5G',p:0.44,ctr:0.79}],
+        os: [{l:'Android',p:82.73,ctr:0.61},{l:'iOS',p:17.25,ctr:0.96}],
+        peaks: {days:'Miércoles (~0.84% CTR) y Jueves (~0.79% CTR)', hours:'1:00 PM – 2:00 PM (~1.22% CTR)'},
+        prints: [
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 1 - DR - Noviembre.png',
+            media: 'El Nacional',
+            size: 'GEO 1 · Display 300x600',
+            title: 'Servicio de Vacunación · Ahora disponible en Boca Chica'
+          },
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 2 - DR - Noviembre.png',
+            media: 'CNN Español',
+            size: 'GEO 2 · Display 300x250',
+            title: 'Servicio de Vacunación · Ahora disponible en Sabana Perdida'
+          },
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 3 - DR - Noviembre.png',
+            media: 'El Nacional',
+            size: 'GEO 3 · Display 300x600',
+            title: 'Servicio de Vacunación · Ahora disponible en Carita Feliz'
+          },
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 4 - DR - Noviembre.png',
+            media: 'Listín Diario',
+            size: 'GEO 4 · Display 300x250',
+            title: 'Servicio de Vacunación · Ahora disponible en Churchill'
+          },
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 5 - DR - Noviembre.png',
+            media: 'Listín Diario',
+            size: 'GEO 5 · Display 320x100',
+            title: 'Servicio de Vacunación · Ahora disponible en Jarabacoa'
+          },
+          {
+            file: 'DO2611002 Lab Amadita - Vacunación - Display - GEO 6 - DR - Noviembre.png',
+            media: 'Diario Libre',
+            size: 'GEO 6 · Display 300x250',
+            title: 'Servicio de Vacunación · Ahora disponible en Baní'
+          }
+        ],
+        insight: 'Campaña de mayor escala del año: 459,097 impresiones, 157,021 usuarias únicas y 3,076 visitas en 6 GEOs. 320x100 (1.82%), 970x250 (1.56%) e iOS (0.96%) sobresalieron.'
+      },
+      {
+        id: 23, code: 'DO2611001', name: 'Amadita Mujer Cáncer → Menopausia (Noviembre)', period: '01/11 – 30/11/2026', format: 'Display', cat: 'Amadita Mujer',
+        imp: 79005, clicks: 814, ctr: 1.03, uu: 53345, v30: 2733, v50: 4820, v100: 22950,
+        meses: [{m:'Nov',imp:79005,clicks:814,vis:2733}],
+        gender: [{l:'Mujeres',p:100,ctr:1.03}],
+        age: [{l:'18-24',p:13.44,ctr:0.97},{l:'25-34',p:22.89,ctr:0.98},{l:'35-44',p:26.81,ctr:1.00},{l:'45-54',p:24.16,ctr:1.22},{l:'55-64',p:10.03,ctr:0.83},{l:'>65',p:2.67,ctr:1.14}],
+        creatives: [{l:'Cáncer 320x100',p:38.32,ctr:0.90},{l:'Cáncer 728x90',p:30.37,ctr:1.04},{l:'Menopausia 320x50',p:16.10,ctr:0.46},{l:'Cáncer 300x600',p:7.27,ctr:2.19},{l:'Menopausia 728x90',p:2.58,ctr:1.42},{l:'Menopausia 250x250',p:1.38,ctr:2.11},{l:'Menopausia 320x100',p:0.98,ctr:2.98}],
+        interests: [{l:'Arts & Entertainment',p:51.87,ctr:0.97},{l:'Health & Fitness',p:21.29,ctr:1.12},{l:'Business',p:11.43,ctr:0.13},{l:'Hobbies & Interests',p:5.76,ctr:1.98}],
+        locations: [{l:'Santiago Restauración zone',p:4.96,ctr:1.23},{l:'María Auxiliadora zone',p:4.13,ctr:0.86},{l:'Santiago Plaza Texas zone',p:4.07,ctr:1.06},{l:'Farmacia Carol Delgado zone',p:4.06,ctr:0.75},{l:'Lab. Principal (Gazcue)',p:3.75,ctr:1.15},{l:'Carretera Mella (Top CTR)',p:1.17,ctr:2.17}],
+        visitsGeo: [{geo:'María Auxiliadora',v30:93,v50:165,v100:758},{geo:'Farmacia Carol Delgado',v30:89,v50:172,v100:791},{geo:'Ozama',v30:89,v50:173,v100:786},{geo:'Metro Concepción BONA',v30:81,v50:148,v100:683},{geo:'San Vicente',v30:80,v50:151,v100:702}],
+        conn: [{l:'Wi-Fi',p:82.52,ctr:1.05},{l:'4G',p:10.74,ctr:0.92},{l:'Desconocida',p:4.30,ctr:0.85},{l:'3G',p:1.00,ctr:1.27},{l:'5G',p:0.59,ctr:1.28}],
+        os: [{l:'Android',p:84.43,ctr:1.03},{l:'iOS',p:15.52,ctr:1.02}],
+        peaks: {days:'Domingo (~1.25% CTR) y Lunes (~1.14% CTR)', hours:'4:00 PM (~1.62%), 7:00 PM y 9:00 PM (~1.56%)'},
+        prints: [
+          {
+            file: 'DO2611001 Lab Amadita - Mujer - Display - DR - Noviembre (1).png',
+            media: 'El Nacional',
+            size: 'Display 300x600',
+            title: 'Etapa Prevención Cáncer · El diagnóstico no sabe mis sueños'
+          },
+          {
+            file: 'DO2611001 Lab Amadita - Mujer - Display - DR - Noviembre (2) (1).png',
+            media: 'Listín Diario',
+            size: 'Display 300x250',
+            title: 'Etapa Menopausia · Revela nuevos tonos de la vida'
+          }
+        ],
+        insight: 'Mejor CTR de las campañas Amadita Mujer (1.03%) y 2,733 visitas en 82 sucursales. El segmento 45-54 años (target clave de menopausia) lideró con 1.22% CTR, y las piezas de Menopausia 320x100 alcanzaron 2.98% CTR.'
+      }
+    ];
+
+    const MONTH_ORDER = ['Dic 25', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Oct', 'Nov'];
+    let globalCharts = {};
+    let explorerCharts = {};
+    let currentExplorerIdx = 0;
+    let currentLightboxPrintIdx = 0;
+    let isLightboxZoomed = false;
+    // Almacena URLs locales cargadas por el usuario mediante <input type="file">
+    const localPreviewCache = {};
+
+    // Helper para barras de progreso
+    function renderProgressList(items, barColorClass = 'bg-brand-cyanMid') {
+      if (!items || !items.length) return '<p class="text-xs text-slate-400 italic">Sin datos registrados.</p>';
+      return items.map(it => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+            <span class="font-semibold text-slate-800 truncate" title="${it.l}">${it.l}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-bold font-mono text-slate-700">${it.p.toFixed(2)}%</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono ${it.ctr >= 1.2 ? 'bg-brand-dark text-brand-cyan' : 'bg-white border border-slate-200 text-slate-600'}">CTR ${it.ctr.toFixed(2)}%</span>
+            </div>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColorClass} rounded-full" style="width:${Math.min(it.p, 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== PESTAÑA 1: FILTRO GLOBAL RESUMEN ====================
+    function populateOverviewFilter() {
+      const grp = document.getElementById('globalCampOptgroup');
+      grp.innerHTML = campaignsData.map(c =>
+        `<option value="id:${c.id}">#${c.id} · ${c.code} — ${c.name}</option>`
+      ).join('');
+    }
+
+    function updateOverviewFilter(val) {
+      document.getElementById('globalOverviewFilter').value = val;
+      document.getElementById('resetOverviewBtn').classList.toggle('hidden', val === 'all');
+
+      let subset = campaignsData;
+      if (val.startsWith('cat:')) {
+        const cat = val.replace('cat:', '');
+        subset = campaignsData.filter(c => c.cat === cat);
+      } else if (val.startsWith('id:')) {
+        const id = Number(val.replace('id:', ''));
+        subset = campaignsData.filter(c => c.id === id);
+      }
+
+      const imp = subset.reduce((s, c) => s + c.imp, 0);
+      const clicks = subset.reduce((s, c) => s + c.clicks, 0);
+      const uu = subset.reduce((s, c) => s + c.uu, 0);
+      const vis = subset.reduce((s, c) => s + c.v30, 0);
+      const ctr = imp > 0 ? ((clicks / imp) * 100).toFixed(2) : '0.00';
+      const freq = uu > 0 ? (imp / uu).toFixed(2) : '0.00';
+      const afCount = subset.filter(c => c.v30 > 0).length;
+
+      document.getElementById('ovImp').textContent = imp.toLocaleString('en-US');
+      document.getElementById('ovImpSub').textContent = `${subset.length} ${subset.length === 1 ? 'campaña' : 'campañas'} · 100% cumplimiento`;
+      document.getElementById('ovClicks').textContent = clicks.toLocaleString('en-US');
+      document.getElementById('ovCtrBadge').textContent = `CTR ${ctr}%`;
+      document.getElementById('ovVis30').textContent = vis > 0 ? vis.toLocaleString('en-US') : 'N/A';
+      document.getElementById('ovVisSub').textContent = afCount > 0 ? `${afCount} ${afCount === 1 ? 'campaña' : 'campañas'} con AF` : 'Sin medición física';
+      document.getElementById('ovUU').textContent = uu.toLocaleString('en-US');
+      document.getElementById('ovFreqBadge').textContent = `Frec. ${freq}`;
+
+      // Actualizar gráfico Top Campañas
+      const sorted = [...subset].sort((a, b) => b.imp - a.imp).slice(0, 10);
+      if (globalCharts.topCamp) {
+        globalCharts.topCamp.data.labels = sorted.map(c => `${c.code} · ${c.name.slice(0, 22)}`);
+        globalCharts.topCamp.data.datasets[0].data = sorted.map(c => c.imp);
+        globalCharts.topCamp.data.datasets[1].data = sorted.map(c => c.v30);
+        globalCharts.topCamp.update();
+      }
+    }
+
+    // ==================== GRÁFICOS GLOBALES ====================
+    function initGlobalCharts() {
+      const mMap = {};
+      campaignsData.forEach(c => {
+        c.meses.forEach(x => {
+          if (!mMap[x.m]) mMap[x.m] = { imp: 0, clicks: 0, vis: 0 };
+          mMap[x.m].imp += x.imp;
+          mMap[x.m].clicks += x.clicks;
+          mMap[x.m].vis += x.vis;
+        });
+      });
+      const mLabels = MONTH_ORDER.filter(m => mMap[m]);
+      const mImp = mLabels.map(m => mMap[m].imp);
+      const mClicks = mLabels.map(m => mMap[m].clicks);
+      const mVis = mLabels.map(m => mMap[m].vis);
+      const mCtr = mLabels.map(m => Number(((mMap[m].clicks / mMap[m].imp) * 100).toFixed(2)));
+
+      // Top Campañas Chart (Tab 1)
+      const top10 = [...campaignsData].sort((a, b) => b.imp - a.imp).slice(0, 10);
+      globalCharts.topCamp = new Chart(document.getElementById('topCampaignsChart'), {
+        type: 'bar',
+        data: {
+          labels: top10.map(c => `${c.code} · ${c.name.slice(0, 22)}`),
+          datasets: [
+            { label: 'Impresiones', data: top10.map(c => c.imp), backgroundColor: '#0D1117', borderRadius: 6, yAxisID: 'y' },
+            { label: 'Visitas Físicas (30m)', data: top10.map(c => c.v30), backgroundColor: '#00B8D4', borderRadius: 6, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { weight: '700', size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, maxRotation: 30 } },
+            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, title: { display: true, text: 'Impresiones', color: '#0D1117', font: { size: 11, weight: '700' } }, ticks: { callback: v => (v / 1000) + 'k' } },
+            y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'Visitas 30m', color: '#0097A7', font: { size: 11, weight: '700' } } }
+          }
+        }
+      });
+
+      // Mix por Categoría (Tab 1)
+      const catGroups = [
+        { l: 'Sucursales (16 campañas)', v: campaignsData.filter(c => c.cat.startsWith('Sucursal') || c.cat === 'Sabana Perdida').reduce((s,c)=>s+c.imp,0), col: '#0D1117' },
+        { l: 'Vacunación Nacional (1 · 6 GEOs)', v: 459097, col: '#00E5FF' },
+        { l: 'Amadita Mujer (4 campañas)', v: campaignsData.filter(c => c.cat === 'Amadita Mujer').reduce((s,c)=>s+c.imp,0), col: '#00B8D4' },
+        { l: 'Promocional (2 campañas)', v: campaignsData.filter(c => c.cat === 'Promocional').reduce((s,c)=>s+c.imp,0), col: '#64748B' }
+      ];
+      const totImpAll = campaignsData.reduce((s, c) => s + c.imp, 0);
+      new Chart(document.getElementById('categoryMixChart'), {
+        type: 'doughnut',
+        data: {
+          labels: catGroups.map(x => x.l),
+          datasets: [{ data: catGroups.map(x => x.v), backgroundColor: catGroups.map(x => x.col), borderWidth: 0, hoverOffset: 6 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false } } }
+      });
+      document.getElementById('categoryMixLegend').innerHTML = catGroups.map(x => `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50">
+          <span class="flex items-center gap-2 font-semibold text-slate-700 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${x.col}"></span>${x.l}</span>
+          <span class="font-bold font-mono text-slate-900">${((x.v / totImpAll) * 100).toFixed(1)}%</span>
+        </div>
+      `).join('');
+
+      // Gráfico Dual-Axis Evolución Mensual (Tab 2)
+      new Chart(document.getElementById('monthlyDualChart'), {
+        type: 'bar',
+        data: {
+          labels: mLabels,
+          datasets: [
+            { label: 'Impresiones', data: mImp, backgroundColor: '#0D1117', borderRadius: 6, maxBarThickness: 32, yAxisID: 'y' },
+            { label: 'Visitas Físicas (30m)', data: mVis, backgroundColor: '#00B8D4', borderRadius: 6, maxBarThickness: 32, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'rectRounded', font: { size: 12, weight: '700' }, color: '#0F172A' } },
+            tooltip: { backgroundColor: '#0D1117', titleColor: '#00E5FF', padding: 12, cornerRadius: 10 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 } } },
+            y: {
+              type: 'linear', position: 'left', beginAtZero: true, grid: { color: '#F1F5F9' },
+              title: { display: true, text: 'Impresiones', color: '#0D1117', font: { size: 12, weight: '800' } },
+              ticks: { color: '#0D1117', font: { weight: '600' }, callback: v => (v / 1000) + 'k' }
+            },
+            y1: {
+              type: 'linear', position: 'right', beginAtZero: true, grid: { drawOnChartArea: false },
+              title: { display: true, text: 'Visitas Físicas (30m)', color: '#0097A7', font: { size: 12, weight: '800' } },
+              ticks: { color: '#0097A7', font: { weight: '600' } }
+            }
+          }
+        }
+      });
+
+      // Curva CTR Mensual (Tab 2)
+      const ctrCtx = document.getElementById('monthlyCtrChart').getContext('2d');
+      const ctrGrad = ctrCtx.createLinearGradient(0, 0, 0, 260);
+      ctrGrad.addColorStop(0, 'rgba(0, 229, 255, 0.35)');
+      ctrGrad.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
+      new Chart(ctrCtx, {
+        type: 'line',
+        data: {
+          labels: mLabels,
+          datasets: [{ label: 'CTR (%)', data: mCtr, borderColor: '#0097A7', backgroundColor: ctrGrad, borderWidth: 3, pointBackgroundColor: '#0D1117', pointBorderColor: '#00E5FF', pointRadius: 4, fill: true, tension: 0.35 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%' } } }
+        }
+      });
+
+      document.getElementById('monthlyTableBody').innerHTML = mLabels.map((m, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-4 font-bold text-slate-900">${m}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-semibold">${mImp[i].toLocaleString('en-US')}</td>
+          <td class="py-2.5 px-4 text-right font-mono">${mClicks[i].toLocaleString('en-US')}</td>
+          <td class="py-2.5 px-4 text-right font-mono font-bold text-cyan-700">${mCtr[i].toFixed(2)}%</td>
+          <td class="py-2.5 px-4 text-right font-mono font-bold text-slate-900">${mVis[i] > 0 ? mVis[i].toLocaleString('en-US') : '—'}</td>
+        </tr>
+      `).join('');
+
+      // Atribución Física (Tab 3)
+      const totV30 = campaignsData.reduce((s,c)=>s+c.v30,0);
+      const totV50 = campaignsData.reduce((s,c)=>s+c.v50,0);
+      const totV100 = campaignsData.reduce((s,c)=>s+c.v100,0);
+      document.getElementById('globalVis30').textContent = totV30.toLocaleString('en-US');
+      document.getElementById('globalVis50').textContent = totV50.toLocaleString('en-US');
+      document.getElementById('globalVis100').textContent = totV100.toLocaleString('en-US');
+
+      new Chart(document.getElementById('footfallRadiiChart'), {
+        type: 'bar',
+        data: {
+          labels: ['30 mts', '50 mts', '100 mts'],
+          datasets: [{ data: [totV30, totV50, totV100], backgroundColor: ['#00B8D4', '#0891B2', '#0D1117'], borderRadius: 8, maxBarThickness: 50 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { callback: v => (v / 1000) + 'k' } } }
+        }
+      });
+
+      const branchRank = [
+        { l: 'Multisucursales (Mujer + Vacunación)', v: 10839 },
+        { l: 'Sucursal Haina (3 olas)', v: 8295 },
+        { l: 'Sucursal Santiago (2 olas)', v: 7138 },
+        { l: 'Sucursal Puerto Plata (3 olas)', v: 6186 },
+        { l: 'Sucursal Nagua (3 olas)', v: 5934 },
+        { l: 'Sabana Perdida (2 olas)', v: 5743 },
+        { l: 'Sucursal Friusa (Abr + May)', v: 3000 }
+      ];
+      new Chart(document.getElementById('footfallRankingChart'), {
+        type: 'bar',
+        data: {
+          labels: branchRank.map(x => x.l),
+          datasets: [{ label: 'Visitas 30m', data: branchRank.map(x => x.v), backgroundColor: '#0D1117', hoverBackgroundColor: '#00B8D4', borderRadius: 6, maxBarThickness: 28 }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, grid: { color: '#F1F5F9' } }, y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 }, color: '#0F172A' } } }
+        }
+      });
+
+      // Formatos & OS (Tab 4)
+      new Chart(document.getElementById('globalFormatsChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Push Ads', '300x600', '728x90', '970x250', '320x100', '320x50', '300x250'],
+          datasets: [{ label: 'CTR Promedio (%)', data: [2.00, 1.85, 1.62, 1.56, 1.24, 0.65, 0.54], backgroundColor: ['#00E5FF','#00B8D4','#0891B2','#0E7490','#0D1117','#334155','#64748B'], borderRadius: 6, maxBarThickness: 40 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false }, ticks: { font: { weight: '700' } } }, y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%' } } }
+        }
+      });
+
+      new Chart(document.getElementById('globalOsChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Android', 'iOS'],
+          datasets: [{ data: [79.4, 20.6], backgroundColor: ['#0D1117', '#00E5FF'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false } } }
+      });
+    }
+
+    // ==================== PESTAÑA 5: EXPLORADOR POR CAMPAÑA + GALERÍA PRINTS ====================
+    function populateExplorerSelect() {
+      const sel = document.getElementById('explorerCampaignSelect');
+      sel.innerHTML = campaignsData.map((c, idx) =>
+        `<option value="${idx}">#${c.id} · ${c.code} — ${c.name} (${c.prints.length} ${c.prints.length === 1 ? 'Print' : 'Prints'})</option>`
+      ).join('');
+    }
+
+    function stepExplorer(delta) {
+      let next = currentExplorerIdx + delta;
+      if (next < 0) next = campaignsData.length - 1;
+      if (next >= campaignsData.length) next = 0;
+      document.getElementById('explorerCampaignSelect').value = next;
+      renderExplorer(next);
+    }
+
+    function openInExplorer(idx) {
+      currentExplorerIdx = Number(idx);
+      document.getElementById('explorerCampaignSelect').value = currentExplorerIdx;
+      renderExplorer(currentExplorerIdx);
+      switchView('explorer');
+    }
+
+    function handleLocalPrintUpload(campCode, printIdx, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      localPreviewCache[`${campCode}_${printIdx}`] = url;
+      renderExplorer(currentExplorerIdx);
+    }
+
+    function renderExplorer(idx) {
+      currentExplorerIdx = Number(idx);
+      const c = campaignsData[currentExplorerIdx];
+      if (!c) return;
+
+      // Metadatos
+      document.getElementById('expHeaderMeta').innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-brand-cyan text-brand-dark font-mono font-extrabold">${c.code}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white font-semibold"><i class="fa-regular fa-calendar mr-1.5 text-brand-cyan"></i>${c.period}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white font-semibold"><i class="fa-solid fa-layer-group mr-1.5 text-brand-cyan"></i>${c.format}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-brand-cyan font-semibold">${c.cat}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white font-semibold"><i class="fa-solid fa-images mr-1.5 text-brand-cyan"></i>${c.prints.length} ${c.prints.length === 1 ? 'Evidencia' : 'Evidencias'}</span>
+      `;
+
+      // 4 KPIs
+      const freq = c.uu > 0 ? (c.imp / c.uu).toFixed(2) : '0.00';
+      const visRate = (c.v30 > 0 && c.uu > 0) ? ((c.v30 / c.uu) * 100).toFixed(1) + '% sobre UU' : 'Sin medición física';
+      document.getElementById('expImp').textContent = c.imp.toLocaleString('en-US');
+      document.getElementById('expClicks').textContent = c.clicks.toLocaleString('en-US');
+      document.getElementById('expCtr').textContent = `CTR ${c.ctr.toFixed(2)}%`;
+      document.getElementById('expUU').textContent = c.uu.toLocaleString('en-US');
+      document.getElementById('expFreq').textContent = `Frec. ${freq}`;
+      document.getElementById('expVis30').textContent = c.v30 > 0 ? c.v30.toLocaleString('en-US') : 'N/A';
+      document.getElementById('expVisRate').textContent = visRate;
+
+      // Insight
+      document.getElementById('expInsightText').textContent = c.insight;
+
+      // Atribución Física Detallada
+      const radiiBox = document.getElementById('expFootfallRadii');
+      const tableWrap = document.getElementById('expFootfallTableWrap');
+      if (c.v30 === 0) {
+        radiiBox.innerHTML = '';
+        tableWrap.innerHTML = `
+          <div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center">
+            <i class="fa-solid fa-circle-info text-slate-400 text-2xl mb-2"></i>
+            <p class="text-xs font-bold text-slate-600">Campaña sin medición de atribución física</p>
+            <p class="text-[11px] text-slate-400 mt-1">El objetivo principal de esta pauta fue alcance e interacción digital.</p>
+          </div>
+        `;
+      } else {
+        radiiBox.innerHTML = `
+          <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-100 text-center">
+            <div class="text-[10px] font-bold uppercase text-cyan-700">Radio 30m</div>
+            <div class="text-lg font-extrabold font-mono text-slate-900">${c.v30.toLocaleString('en-US')}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Radio 50m</div>
+            <div class="text-lg font-extrabold font-mono text-slate-900">${c.v50.toLocaleString('en-US')}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-brand-dark text-white text-center">
+            <div class="text-[10px] font-bold uppercase text-brand-cyan">Radio 100m</div>
+            <div class="text-lg font-extrabold font-mono">${c.v100.toLocaleString('en-US')}</div>
+          </div>
+        `;
+        tableWrap.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 text-[10px] uppercase border-b border-slate-200">
+                <th class="py-2 px-3 font-bold">Ubicación / Tramo</th>
+                <th class="py-2 px-2 font-bold text-right">30m</th>
+                <th class="py-2 px-2 font-bold text-right">50m</th>
+                <th class="py-2 px-2 font-bold text-right">100m</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${c.visitsGeo.map(v => `
+                <tr class="hover:bg-cyan-50/40">
+                  <td class="py-2 px-3 font-semibold text-slate-800">${v.geo}</td>
+                  <td class="py-2 px-2 text-right font-mono font-extrabold text-brand-cyanDark">${v.v30.toLocaleString('en-US')}</td>
+                  <td class="py-2 px-2 text-right font-mono text-slate-600">${v.v50.toLocaleString('en-US')}</td>
+                  <td class="py-2 px-2 text-right font-mono text-slate-500">${v.v100.toLocaleString('en-US')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Barras detalladas
+      document.getElementById('expLocationsList').innerHTML = renderProgressList(c.locations, 'bg-brand-dark');
+      document.getElementById('expCreativesList').innerHTML = renderProgressList(c.creatives, 'bg-brand-cyanMid');
+      document.getElementById('expInterestsList').innerHTML = renderProgressList(c.interests, 'bg-cyan-600');
+      document.getElementById('expConnList').innerHTML = renderProgressList(c.conn, 'bg-slate-800');
+      document.getElementById('expOsList').innerHTML = renderProgressList(c.os, 'bg-brand-cyanMid');
+      document.getElementById('expPeakDays').textContent = c.peaks.days;
+      document.getElementById('expPeakHours').textContent = c.peaks.hours;
+
+      // Gráfico de Género
+      if (explorerCharts.gender) explorerCharts.gender.destroy();
+      const gColors = c.gender.map(g => g.l === 'Mujeres' ? '#00B8D4' : '#0D1117');
+      explorerCharts.gender = new Chart(document.getElementById('expGenderChart'), {
+        type: 'doughnut',
+        data: {
+          labels: c.gender.map(g => g.l),
+          datasets: [{ data: c.gender.map(g => g.p), backgroundColor: gColors, borderWidth: 0, hoverOffset: 5 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false } } }
+      });
+      document.getElementById('expGenderStats').innerHTML = c.gender.map((g, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+          <span class="flex items-center gap-2 font-semibold text-slate-700"><span class="w-3 h-3 rounded-full" style="background:${gColors[i]}"></span>${g.l}</span>
+          <span class="font-bold font-mono text-slate-900">${g.p.toFixed(2)}% <span class="text-cyan-700 ml-1">(CTR ${g.ctr.toFixed(2)}%)</span></span>
+        </div>
+      `).join('');
+
+      // Gráfico de Edades
+      if (explorerCharts.age) explorerCharts.age.destroy();
+      explorerCharts.age = new Chart(document.getElementById('expAgeChart'), {
+        type: 'bar',
+        data: {
+          labels: c.age.map(a => a.l),
+          datasets: [
+            { type: 'bar', label: '% Impresiones', data: c.age.map(a => a.p), backgroundColor: '#0D1117', borderRadius: 6, maxBarThickness: 38, yAxisID: 'y' },
+            { type: 'line', label: 'CTR (%)', data: c.age.map(a => a.ctr), borderColor: '#00B8D4', backgroundColor: '#00E5FF', borderWidth: 3, pointBackgroundColor: '#0D1117', pointBorderColor: '#00E5FF', pointRadius: 5, tension: 0.3, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { weight: '600' } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { weight: '700' } } },
+            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, title: { display: true, text: '% Impresiones', color: '#0D1117', font: { size: 11, weight: '700' } }, ticks: { callback: v => v + '%' } },
+            y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'CTR (%)', color: '#0097A7', font: { size: 11, weight: '700' } }, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+
+      // ==================== RENDER GALERÍA DE PRINTS (ADAPTABLE 1, 2 O 6) ====================
+      const prints = c.prints || [];
+      document.getElementById('expPrintsBadge').textContent = `${prints.length} ${prints.length === 1 ? 'Print' : 'Prints'}`;
+
+      const gridEl = document.getElementById('expPrintsGrid');
+      if (prints.length === 1) {
+        gridEl.className = 'grid grid-cols-1 max-w-md mx-auto gap-5';
+      } else if (prints.length === 2) {
+        gridEl.className = 'grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-6';
+      } else {
+        gridEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+      }
+
+      gridEl.innerHTML = prints.map((p, pIdx) => {
+        const cacheKey = `${c.code}_${pIdx}`;
+        const imgSrc = localPreviewCache[cacheKey] || `evidencias/${p.file}`;
+        return `
+          <div class="group rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-xs hover:shadow-card-hover hover:border-brand-cyanDark transition flex flex-col justify-between">
+            <!-- Encabezado de Badges -->
+            <div class="px-4 py-3 bg-brand-dark text-white flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-cyan truncate">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>${p.media}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-white/10 text-white font-mono text-[10px] font-bold shrink-0">
+                ${p.size}
+              </span>
+            </div>
+
+            <!-- Contenedor Visual del Print -->
+            <div onclick="openLightbox(${pIdx})" class="relative bg-slate-900/95 flex items-center justify-center h-80 overflow-hidden cursor-zoom-in">
+              <img
+                src="${imgSrc}"
+                alt="${p.title}"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <!-- Fallback estilizado BrandAds si aún no existe el archivo local en evidencias/ -->
+              <div class="hidden w-full h-full p-6 flex flex-col items-center justify-center text-center bg-gradient-to-b from-brand-dark to-brand-card text-white">
+                <div class="w-12 h-12 rounded-2xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-xl mb-3 shadow-cyan-glow">
+                  <i class="fa-solid fa-image"></i>
+                </div>
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-brand-cyan mb-1">${p.size}</div>
+                <div class="text-xs font-bold text-white leading-snug mb-2 px-2">${p.title}</div>
+                <div class="text-[11px] text-slate-400">Medio: <strong class="text-slate-200">${p.media}</strong></div>
+                <div class="mt-3 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[10px] font-mono text-slate-400 max-w-full truncate" title="${p.file}">
+                  evidencias/${p.file}
+                </div>
+              </div>
+
+              <!-- Overlay Zoom Hover -->
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-brand-dark/90 text-brand-cyan border border-brand-cyan/40 text-[11px] font-bold opacity-90 group-hover:opacity-100 transition flex items-center gap-1.5 shadow-lg">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Ampliar</span>
+              </div>
+            </div>
+
+            <!-- Pie de Tarjeta con Título, Nombre de Archivo y Carga Local Instantánea -->
+            <div class="p-4 bg-white border-t border-slate-100 space-y-2.5">
+              <div class="text-xs font-bold text-slate-900 leading-snug">${p.title}</div>
+              
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== LIGHTBOX VISOR CON ZOOM ====================
+    function openLightbox(printIdx) {
+      const c = campaignsData[currentExplorerIdx];
+      if (!c || !c.prints || !c.prints.length) return;
+      currentLightboxPrintIdx = printIdx;
+      isLightboxZoomed = false;
+      updateLightboxContent();
+      const lb = document.getElementById('evidenceLightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('evidenceLightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      isLightboxZoomed = false;
+    }
+
+    function navigateLightbox(delta) {
+      const c = campaignsData[currentExplorerIdx];
+      if (!c || !c.prints || c.prints.length <= 1) return;
+      currentLightboxPrintIdx = (currentLightboxPrintIdx + delta + c.prints.length) % c.prints.length;
+      isLightboxZoomed = false;
+      updateLightboxContent();
+    }
+
+    function toggleLightboxZoom() {
+      const img = document.getElementById('lbImage');
+      if (img.classList.contains('hidden')) return;
+      isLightboxZoomed = !isLightboxZoomed;
+      img.classList.toggle('lightbox-zoomed', isLightboxZoomed);
+      img.classList.toggle('lightbox-normal', !isLightboxZoomed);
+      document.getElementById('lbZoomIcon').className = isLightboxZoomed
+        ? 'fa-solid fa-magnifying-glass-minus text-brand-cyan'
+        : 'fa-solid fa-magnifying-glass-plus text-brand-cyan';
+      document.getElementById('lbZoomLabel').textContent = isLightboxZoomed ? 'Reducir' : 'Zoom';
+    }
+
+    function updateLightboxContent() {
+      const c = campaignsData[currentExplorerIdx];
+      const p = c.prints[currentLightboxPrintIdx];
+      const cacheKey = `${c.code}_${currentLightboxPrintIdx}`;
+      const imgSrc = localPreviewCache[cacheKey] || `evidencias/${p.file}`;
+
+      document.getElementById('lbCodeBadge').textContent = c.code;
+      document.getElementById('lbTitle').textContent = p.title;
+      document.getElementById('lbSubtitle').textContent = `${p.media} · ${p.size}`;
+      document.getElementById('lbCounter').textContent = `${currentLightboxPrintIdx + 1} / ${c.prints.length}`;
+      document.getElementById('lbFilenameFooter').textContent = p.file;
+
+      const hasMulti = c.prints.length > 1;
+      document.getElementById('lbPrevBtn').classList.toggle('hidden', !hasMulti);
+      document.getElementById('lbNextBtn').classList.toggle('hidden', !hasMulti);
+
+      const img = document.getElementById('lbImage');
+      const fb = document.getElementById('lbFallbackBox');
+      img.className = 'max-h-[74vh] max-w-full rounded-xl shadow-2xl border border-white/15 object-contain lightbox-normal transition-transform duration-200';
+      fb.classList.add('hidden');
+      document.getElementById('lbZoomIcon').className = 'fa-solid fa-magnifying-glass-plus text-brand-cyan';
+      document.getElementById('lbZoomLabel').textContent = 'Zoom';
+
+      img.onerror = () => {
+        img.classList.add('hidden');
+        fb.classList.remove('hidden');
+        document.getElementById('lbFbFormat').textContent = p.size;
+        document.getElementById('lbFbTitle').textContent = p.title;
+        document.getElementById('lbFbMedia').textContent = `Medio: ${p.media}`;
+        document.getElementById('lbFbFile').textContent = `evidencias/${p.file}`;
+      };
+      img.src = imgSrc;
+    }
+
+    // Soporte de teclado para Lightbox (Esc, Izquierda, Derecha)
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('evidenceLightbox');
+      if (lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    // ==================== PESTAÑA 6: TABLA 23 CAMPAÑAS ====================
+    function renderTable() {
+      const cat = document.getElementById('tableCategoryFilter').value;
+      const q = (document.getElementById('tableSearchInput').value || '').toLowerCase().trim();
+      const list = campaignsData.filter(c => {
+        const matchCat = cat === 'all' || c.cat === cat;
+        const matchQ = !q || c.code.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.period.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('campaignsTableBody').innerHTML = list.map(c => {
+        const idx = c.id - 1;
+        return `
+          <tr onclick="openInExplorer(${idx})" class="hover:bg-cyan-50/50 transition cursor-pointer">
+            <td class="py-3 px-3 font-mono font-semibold text-slate-400">${c.id}</td>
+            <td class="py-3 px-3 font-mono text-[11px] font-bold text-slate-700">${c.code}</td>
+            <td class="py-3 px-3">
+              <div class="font-semibold text-slate-900">${c.name}</div>
+              <span class="text-[10px] font-semibold text-cyan-700">${c.cat}</span>
+            </td>
+            <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${c.period}</td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${c.format === 'Push' ? 'bg-brand-dark text-brand-cyan' : 'bg-slate-100 text-slate-700'}">${c.format}</span></td>
+            <td class="py-3 px-3 text-right font-mono font-semibold text-slate-900">${c.imp.toLocaleString('en-US')}</td>
+            <td class="py-3 px-3 text-right font-mono text-slate-700">${c.clicks.toLocaleString('en-US')}</td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${c.ctr >= 1.2 ? 'text-emerald-600' : 'text-slate-800'}">${c.ctr.toFixed(2)}%</td>
+            <td class="py-3 px-3 text-right font-mono text-slate-600">${c.uu.toLocaleString('en-US')}</td>
+            <td class="py-3 px-3 text-right font-mono font-bold ${c.v30 > 0 ? 'text-brand-cyanDark' : 'text-slate-400'}">${c.v30 > 0 ? c.v30.toLocaleString('en-US') : 'N/A'}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px] font-bold">
+                <i class="fa-solid fa-image text-brand-cyanDark"></i>${c.prints.length}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="event.stopPropagation(); openInExplorer(${idx})" class="px-2.5 py-1 rounded-lg bg-brand-dark text-brand-cyan text-[10px] font-bold hover:bg-slate-800 transition whitespace-nowrap">Ver Detalle + Prints</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const tImp = list.reduce((s, c) => s + c.imp, 0);
+      const tClk = list.reduce((s, c) => s + c.clicks, 0);
+      const tUU = list.reduce((s, c) => s + c.uu, 0);
+      const tVis = list.reduce((s, c) => s + c.v30, 0);
+      const tPrints = list.reduce((s, c) => s + c.prints.length, 0);
+      const tCtr = tImp > 0 ? ((tClk / tImp) * 100).toFixed(2) : '0.00';
+
+      document.getElementById('campaignsTableFoot').innerHTML = `
+        <tr>
+          <td colspan="5" class="py-3 px-3 text-brand-cyan">TOTAL (${list.length} campañas)</td>
+          <td class="py-3 px-3 text-right font-mono">${tImp.toLocaleString('en-US')}</td>
+          <td class="py-3 px-3 text-right font-mono">${tClk.toLocaleString('en-US')}</td>
+          <td class="py-3 px-3 text-right font-mono text-brand-cyan">${tCtr}%</td>
+          <td class="py-3 px-3 text-right font-mono">${tUU.toLocaleString('en-US')}</td>
+          <td class="py-3 px-3 text-right font-mono text-brand-cyan">${tVis.toLocaleString('en-US')}</td>
+          <td class="py-3 px-3 text-center font-mono text-brand-cyan">${tPrints}</td>
+          <td></td>
+        </tr>
+      `;
+    }
+
+    function exportCSV() {
+      const headers = ['#', 'Codigo', 'Campana', 'Categoria', 'Periodo', 'Formato', 'Impresiones', 'Clics', 'CTR (%)', 'Usuarios Unicos', 'Visitas 30m', 'Visitas 50m', 'Visitas 100m', 'Prints'];
+      const rows = campaignsData.map(c => [c.id, c.code, `"${c.name}"`, `"${c.cat}"`, `"${c.period}"`, c.format, c.imp, c.clicks, c.ctr.toFixed(2), c.uu, c.v30, c.v50, c.v100, c.prints.length]);
+      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'BrandAds_LabAmadita_2026_Consolidado.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== NAVEGACIÓN ====================
+    const viewTitles = {
+      overview:  'Resumen Ejecutivo · Lab Amadita 2026',
+      monthly:   'Evolución Mensual (Dic 2025 – Nov 2026)',
+      footfall:  'Atribución Física & Sucursales',
+      formats:   'Formatos, Creatividades & Audiencias',
+      explorer:  'Explorador Detallado & Evidencias por Campaña',
+      campaigns: 'Tabla Consolidada · 23 Campañas Digitales'
+    };
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+      document.getElementById('pageTitle').textContent = viewTitles[viewId] || 'Dashboard Lab Amadita 2026';
+
+      if (window.innerWidth < 1024) {
+        const sb = document.getElementById('sidebar');
+        if (!sb.classList.contains('-translate-x-full')) toggleSidebar();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.toggle('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif';
+      Chart.defaults.color = '#64748B';
+      populateOverviewFilter();
+      initGlobalCharts();
+      populateExplorerSelect();
+      renderExplorer(0);
+      renderTable();
+    });
+  </script>
+</body>
+</html>
