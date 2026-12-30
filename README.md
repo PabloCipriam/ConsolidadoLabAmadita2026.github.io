@@ -1,0 +1,1 @@
+# ConsolidadoLabAmadita2026
